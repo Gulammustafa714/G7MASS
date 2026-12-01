@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Explore the G7MASS Smart Inventory System, a project focused on inventory tracking and sales analysis.">
+
+    <title>Smart Inventory System | G7MASS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- PROJECT HEADER -->
+    <header class="header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                G7MASS<span>.</span>
+            </a>
+
+            <a href="index.html" class="btn btn-primary">
+                ← Back to Home
+            </a>
+
+        </div>
+    </header>
+
+    <!-- PROJECT HERO -->
+    <main>
+        <section class="hero" id="home">
+
+            <div class="container hero-content">
+
+                <p class="hero-tag">
+                    G7MASS PROJECTS • DATA & INTELLIGENCE
+                </p>
+
+                <h1>
+                    Smart Inventory
+                    <span>Management System.</span>
+                </h1>
+
+                <p class="hero-description">
+                    A project focused on smarter inventory tracking,
+                    sales analysis and data-driven stock management.
+                </p>
+
+                <div class="hero-buttons">
+                  <a href="smart-inventory.html#overview" class="btn btn-primary">
+    Explore Project →
+</a>
+
+                    <a href="index.html#projects" class="btn btn-secondary">
+                        All Projects
+                    </a>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- PROJECT OVERVIEW -->
+        <section class="about section" id="overview">
+
+            <div class="container">
+
+                <p class="section-label">PROJECT OVERVIEW</p>
+
+                <h2>About the Project</h2>
+
+                <p class="about-description">
+                    Smart Inventory Management System is a
+                    development project designed to explore
+                    inventory tracking, sales data analysis
+                    and stock management through technology.
+                </p>
+
+            </div>
+
+        </section>
+<!-- PROBLEM STATEMENT -->
+<section class="section">
+    <div class="container">
+
+        <p class="section-label">THE CHALLENGE</p>
+
+        <h2>Problem Statement</h2>
+
+        <p class="section-description">
+            Managing inventory manually can create several
+            challenges for businesses, including inaccurate
+            stock records, difficulty tracking sales and
+            poor inventory visibility.
+        </p>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <h3>Stock Tracking</h3>
+                <p>
+                    Difficulty maintaining accurate and
+                    updated inventory records.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <h3>Sales Monitoring</h3>
+                <p>
+                    Limited visibility into product sales
+                    and inventory movement.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <h3>Decision Making</h3>
+                <p>
+                    Lack of organized data for
+                    inventory planning.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+    </main>
+<!-- INVENTORY DASHBOARD -->
+<section class="inventory-dashboard section">
+    <div class="container">
+
+        <p class="section-label">PRODUCT PREVIEW</p>
+        <h2>Smart Inventory Dashboard</h2>
+
+        <p class="section-description">
+            A preview of how inventory data can be organized
+            and monitored through a centralized dashboard.
+        </p>
+
+        <div class="dashboard-preview">
+
+            <div class="dashboard-header">
+                <h3>Inventory Overview</h3>
+                <span class="dashboard-status">Demo Preview</span>
+            </div>
+<div class="dashboard-chart">
+    <h3>Monthly Sales Overview</h3>
+    <p>Illustrative sales performance</p>
+
+    <div class="chart-bars">
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 40%;"></div>
+            <span>Jan</span>
+        </div>
+<div class="inventory-list">
+<div class="add-product-form">
+
+    <h3>Add New Product</h3>
+
+    <input
+        type="text"
+        id="newProductName"
+        placeholder="Enter product name"
+    >
+
+    <input
+        type="number"
+        id="newProductQuantity"
+        placeholder="Enter quantity"
+        min="0"
+    >
+
+    <button type="button" id="addProductBtn">
+        + Add Product
+    </button>
+
+    <p id="productMessage"></p>
+
+</div>
+    <h3>Inventory Products</h3>
+
+    <div class="inventory-controls">
+        <input
+            type="text"
+            id="productSearch"
+            placeholder="Search products..."
+        >
+
+        <select id="stockFilter">
+            <option value="all">All Products</option>
+            <option value="available">Available</option>
+            <option value="low">Low Stock</option>
+            <option value="out">Out of Stock</option>
+        </select>
+    </div>
+
+    <div class="inventory-product-list">
+
+        <div class="inventory-product" data-stock="available">
+            <span>Laptop</span>
+            <span>50 Units</span>
+            <span>Available</span>
+        </div>
+
+        <div class="inventory-product" data-stock="low">
+            <span>Webcam</span>
+            <span>5 Units</span>
+            <span>Low Stock</span>
+        </div>
+
+        <div class="inventory-product" data-stock="available">
+            <span>Tablet</span>
+            <span>30 Units</span>
+            <span>Available</span>
+        </div>
+
+        <div class="inventory-product" data-stock="out">
+            <span>Monitor</span>
+            <span>0 Units</span>
+            <span>Out of Stock</span>
+        </div>
+
+    </div>
+
+</div>
+
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 65%;"></div>
+            <span>Feb</span>
+        </div>
+
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 50%;"></div>
+            <span>Mar</span>
+        </div>
+
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 85%;"></div>
+            <span>Apr</span>
+        </div>
+
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 70%;"></div>
+            <span>May</span>
+        </div>
+
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 100%;"></div>
+            <span>Jun</span>
+        </div>
+    </div>
+</div>
+            <!-- DASHBOARD STATS -->
+            <div class="dashboard-stats">
+
+                <div class="dashboard-box">
+                    <p>Total Products</p>
+                    <h3>120</h3>
+                    <span>Sample Data</span>
+                </div>
+
+                <div class="dashboard-box">
+                    <p>Available Stock</p>
+                    <h3>850</h3>
+                    <span>Sample Data</span>
+                </div>
+
+                <div class="dashboard-box">
+                    <p>Low Stock Items</p>
+                    <h3>12</h3>
+                    <span>Sample Data</span>
+                </div>
+
+                <div class="dashboard-box">
+                    <p>Total Sales</p>
+                    <h3>₹45,000</h3>
+                    <span>Illustrative Value</span>
+                </div>
+
+            </div>
+
+            <!-- INVENTORY ACTIVITY -->
+            <div class="dashboard-activity">
+
+                <h3>Recent Inventory Activity</h3>
+
+                <div class="activity-row">
+                    <span>Laptop</span>
+                    <span>Stock Updated</span>
+                </div>
+
+                <div class="activity-row">
+                    <span>Webcam</span>
+                    <span>Stock Added</span>
+                </div>
+
+                <div class="activity-row">
+                    <span>Monitor</span>
+                    <span>Stock Reviewed</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <p class="dashboard-note">
+            Note: All figures shown are illustrative sample data,
+            not live inventory records.
+        </p>
+
+    </div>
+</section>
+<!-- KEY FEATURES -->
+<section class="section">
+    <div class="container">
+
+        <p class="section-label">WHAT IT OFFERS</p>
+
+        <h2>Key Features</h2>
+
+        <p class="section-description">
+            Core capabilities planned for the Smart Inventory System.
+        </p>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">📦</div>
+                <h3>Inventory Tracking</h3>
+                <p>
+                    Organize product records and monitor
+                    available stock.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Sales Analysis</h3>
+      
+                <p>
+                    Analyze sales data to understand
+                    product performance.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚠️</div>
+                <h3>Stock Monitoring</h3>
+                <p>
+                    Identify low-stock products and
+                    monitor inventory levels.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📈</div>
+                <h3>Data Insights</h3>
+                <p>
+                    Generate useful insights from
+                    inventory and sales information.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+<!-- TECHNOLOGY STACK -->
+<section class="section">
+    <div class="container">
+
+        <p class="section-label">BUILT WITH</p>
+
+        <h2>Technology Stack</h2>
+
+        <p class="section-description">
+            Technologies planned and explored during development.
+        </p>
+
+        <div class="project-tags">
+            <span>Python</span>
+            <span>Pandas</span>
+            <span>NumPy</span>
+            <span>HTML5</span>
+            <span>CSS3</span>
+            <span>JavaScript</span>
+            <span>Data Visualization</span>
+        </div>
+
+    </div>
+</section>
+<!-- FUTURE SCOPE -->
+<section class="section">
+    <div class="container">
+
+        <p class="section-label">WHAT'S NEXT</p>
+
+        <h2>Future Scope</h2>
+
+        <p class="section-description">
+            Planned opportunities to expand the system
+            with more intelligent capabilities.
+        </p>
+
+        <div class="values-grid">
+
+            <div class="value-card">
+                <h3>AI Forecasting</h3>
+                <p>
+                    Explore machine learning for predicting
+                    future product demand.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <h3>Live Dashboard</h3>
+                <p>
+                    Develop an interactive dashboard
+                    for inventory monitoring.
+                </p>
+            </div>
+
+            <div class="value-card">
+                <h3>Smart Alerts</h3>
+                <p>
+                    Introduce automated notifications
+                    for low-stock products.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 G7MASS Technologies. All rights reserved.</p>
+        </div>
+    </footer>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const productSearch = document.getElementById("productSearch");
+    const stockFilter = document.getElementById("stockFilter");
+    const products = document.querySelectorAll(".inventory-product");
+
+    function filterInventory() {
+        const searchValue = productSearch.value.toLowerCase();
+        const filterValue = stockFilter.value;
+
+        products.forEach(function (product) {
+            const name = product.querySelector("span").textContent.toLowerCase();
+            const status = product.dataset.stock;
+
+            const matchesSearch = name.includes(searchValue);
+            const matchesFilter =
+                filterValue === "all" || status === filterValue;
+
+            product.style.display =
+                matchesSearch && matchesFilter ? "flex" : "none";
+        });
+    }
+
+    productSearch.addEventListener("input", filterInventory);
+    stockFilter.addEventListener("change", filterInventory);
+
+});
+</script>
+</body>
+</html>
