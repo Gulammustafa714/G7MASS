@@ -4905,3 +4905,16 @@ body {
 #solutions .solution-card:hover::after {
     opacity: 1;
 }
+/* G7MASS AI ASSISTANT NAV LINK */
+
+.nav-ai {
+    color: #ffffff !important;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.nav-ai:hover {
+    color: #8b9fff !important;
+    text-shadow: 0 0 12px rgba(57, 135, 255, 0.6);
+}
