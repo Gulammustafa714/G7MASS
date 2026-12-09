@@ -67,7 +67,7 @@ async function sendEmail({ to, subject, text }) {
             "Content-Type": "application/json"
         },
         body: JSON.stringify({
-            from: "G7MASS <onboarding@resend.dev>",
+           from: "G7MASS <verify@g7mass.com>",
             to: [to],
             subject,
             text
