@@ -15,8 +15,8 @@ const generateImageBtn = document.getElementById("generateImageBtn");
 const generatedImages = document.getElementById("generatedImages");
 // BACKEND API URL
 
-const AI_API_URL = "http://localhost:5000/api/ai/chat";
-const IMAGE_API_URL = "http://localhost:5000/api/ai/generate-image";
+const AI_API_URL = "https://g7mass-backend.onrender.com/api/ai/chat";
+const IMAGE_API_URL = "https://g7mass-backend.onrender.com/api/ai/generate-image";
 
 // CONVERSATION MEMORY
 
