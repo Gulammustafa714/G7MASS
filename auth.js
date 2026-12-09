@@ -1,6 +1,6 @@
 // G7MASS USER AUTHENTICATION
 
-const API_BASE_URL = "http://localhost:5000/api/users";
+const API_BASE_URL = "https://g7mass-backend.onrender.com/api/users";
 
 // EMAIL VERIFICATION STATUS
 let emailVerified = false;
