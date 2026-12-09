@@ -64,9 +64,13 @@ router.post("/send-otp", async (req, res) => {
         }
 
         // CHECK OTP RESEND COOLDOWN
-        const existingOTP = await UserOTP.findOne({
-            email: normalizedEmail
-        });
+      console.log("OTP DEBUG 3: Checking OTP cooldown");
+
+const existingOTP = await UserOTP.findOne({
+    email: normalizedEmail
+});
+
+console.log("OTP DEBUG 4: OTP cooldown check completed");
 
         if (existingOTP && existingOTP.updatedAt) {
 
@@ -84,6 +88,7 @@ router.post("/send-otp", async (req, res) => {
         const otp = generateOTP();
 
         // SAVE HASHED OTP
+        console.log("OTP DEBUG 5: Saving OTP in MongoDB");
         await UserOTP.findOneAndUpdate(
             { email: normalizedEmail },
             {
@@ -98,20 +103,19 @@ router.post("/send-otp", async (req, res) => {
                 setDefaultsOnInsert: true
             }
         );
+  console.log("OTP DEBUG 6: OTP saved in MongoDB");
+       // SEND EMAIL USING RESEND
+const sendEmail = req.app.locals.sendEmail;
 
-        // SEND EMAIL USING EXISTING GMAIL TRANSPORTER
-        const transporter = req.app.locals.transporter;
-
-        if (!transporter) {
-            throw new Error("Email service is unavailable.");
-        }
-
-        await transporter.sendMail({
-            from: process.env.GMAIL_USER,
-            to: normalizedEmail,
-            subject: "G7MASS Account Verification",
-            text: `Your G7MASS registration OTP is ${otp}. It expires in 5 minutes. Do not share this code with anyone.`
-        });
+if (!sendEmail) {
+    throw new Error("Email service is unavailable.");
+}
+console.log("OTP DEBUG 7: Sending email through Resend");
+await sendEmail({
+    to: normalizedEmail,
+    subject: "G7MASS Account Verification",
+    text: `Your G7MASS registration OTP is ${otp}. It expires in 5 minutes. Do not share this code with anyone.`
+});
 
         return res.status(200).json({
             status: "success",
@@ -262,9 +266,13 @@ router.post("/register", async (req, res) => {
         }
 
         // CHECK EXISTING USER
-        const existingUser = await User.findOne({
-            email: normalizedEmail
-        });
+       console.log("OTP DEBUG 1: Checking existing user");
+
+const existingUser = await User.findOne({
+    email: normalizedEmail
+});
+
+console.log("OTP DEBUG 2: Existing user check completed");
 
         if (existingUser) {
             return res.status(409).json({
