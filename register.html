@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | G7MASS</title>
+
+    <link rel="stylesheet" href="auth.css">
+    <script src="auth.js" defer></script>
+</head>
+
+<body>
+
+    <div class="auth-container">
+
+        <a href="index.html" class="auth-logo">
+            G7<span>MASS</span>
+        </a>
+
+        <div class="auth-card">
+
+            <h1>Create Your Account</h1>
+
+            <p>Join G7MASS and experience smarter technology.</p>
+
+            <form id="registerForm">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Full Name"
+                    required
+                >
+
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Email Address"
+                    required
+                >
+
+                <button type="button" id="sendOtpBtn">
+                    Send Verification OTP
+                </button>
+
+                <div id="otpSection" hidden>
+
+                    <input
+                        type="text"
+                        id="otp"
+                        placeholder="Enter 6-digit OTP"
+                        maxlength="6"
+                        inputmode="numeric"
+                        pattern="[0-9]{6}"
+                    >
+
+                    <button type="button" id="verifyOtpBtn">
+                        Verify Email
+                    </button>
+
+                </div>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Create Password"
+                    minlength="8"
+                    required
+                >
+
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    placeholder="Confirm Password"
+                    minlength="8"
+                    required
+                >
+
+                <button type="submit" id="registerBtn" disabled>
+                    Create Account
+                </button>
+
+                <p id="authMessage" role="status" aria-live="polite"></p>
+
+            </form>
+
+            <p class="auth-switch">
+                Already have an account?
+                <a href="login.html">Login</a>
+            </p>
+
+        </div>
+
+    </div>
+</body>
+</html>

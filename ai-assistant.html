@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>G7MASS AI | Intelligent Assistant</title>
+
+    <link rel="stylesheet" href="ai-assistant.css">
+
+</head>
+
+<body>
+
+    <div class="ai-app">
+
+      <!-- SIDEBAR -->
+<aside class="ai-sidebar">
+
+    <div class="ai-brand">
+        <h2>G7MASS <span>AI</span></h2>
+        <p>Think Beyond. Build the Future.</p>
+    </div>
+
+    <button class="new-chat-btn" id="newChatBtn">
+        + New Chat
+    </button>
+
+    <div class="sidebar-section">
+        <h4>YOUR WORKSPACE</h4>
+
+        <button class="sidebar-link active">
+            ✦ AI Assistant
+        </button>
+
+        <button class="sidebar-link">
+            ◷ Recent Conversations
+        </button>
+    </div>
+
+    <div class="chat-history">
+        <h4>RECENT CHATS</h4>
+
+        <div id="chatHistoryList">
+            <p class="empty-history">Your conversations will appear here.</p>
+        </div>
+    </div>
+
+    <div class="sidebar-bottom">
+        <p>G7MASS AI</p>
+        <span>Intelligent assistance, reimagined.</span>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CHAT AREA -->
+<main class="ai-main">
+
+    <!-- TOP NAVIGATION -->
+    <header class="ai-header">
+
+        <div>
+            <span class="ai-status"></span>
+            <span>G7MASS AI Assistant</span>
+        </div>
+
+        <button class="header-menu-btn" id="clearChatBtn">
+            New Conversation
+        </button>
+
+    </header>
+
+
+    <!-- CHAT CONTENT -->
+    <section class="ai-chat-container">
+
+        <!-- WELCOME SCREEN -->
+        <div class="welcome-screen" id="welcomeScreen">
+
+            <div class="ai-avatar">✦</div>
+
+            <p class="welcome-label">WELCOME TO G7MASS AI</p>
+
+            <h1>
+                Think beyond.<br>
+                <span>Discover more.</span>
+            </h1>
+
+            <p class="welcome-description">
+                Your intelligent assistant for learning, coding,
+                problem-solving, technology and creative thinking.
+            </p>
+
+
+            <!-- SUGGESTED PROMPTS -->
+            <div class="suggestion-grid">
+
+                <button class="suggestion-card">
+                    <span>💻</span>
+                    <h3>Learn Programming</h3>
+                    <p>Understand coding concepts step by step.</p>
+                </button>
+
+                <button class="suggestion-card">
+                    <span>🧠</span>
+                    <h3>Explore AI</h3>
+                    <p>Discover artificial intelligence and machine learning.</p>
+                </button>
+
+                <button class="suggestion-card">
+                    <span>🚀</span>
+                    <h3>Build Projects</h3>
+                    <p>Turn your ideas into practical projects.</p>
+                </button>
+
+                <button class="suggestion-card">
+                    <span>💡</span>
+                    <h3>Solve Problems</h3>
+                    <p>Explore solutions to challenging questions.</p>
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- MESSAGES WILL APPEAR HERE -->
+        <div class="chat-messages" id="chatMessages"></div>
+<!-- AI GENERATED IMAGES -->
+<div id="generatedImages"></div>
+    </section>
+
+
+    <!-- MESSAGE INPUT AREA -->
+    <footer class="ai-input-area">
+
+        <form class="ai-input-box" id="chatForm">
+
+    <textarea
+        id="userInput"
+        placeholder="Ask G7MASS AI anything..."
+        rows="1"
+        aria-label="Enter your message"
+    ></textarea>
+
+    <!-- VOICE INPUT -->
+    <button
+        type="button"
+        id="voiceInputBtn"
+        aria-label="Start voice input"
+        title="Speak your message"
+    >
+        🎤
+    </button>
+
+    <!-- STOP AI VOICE -->
+    <button
+        type="button"
+        id="stopVoiceBtn"
+        aria-label="Stop AI voice"
+        title="Stop speaking"
+    >
+        ⏹
+    </button>
+<button type="button" id="pauseVoiceBtn" title="Pause speaking">⏸</button>
+<!-- AI IMAGE GENERATION -->
+<button
+    type="button"
+    id="generateImageBtn"
+    aria-label="Generate image"
+    title="Generate AI Image"
+>
+    🖼️
+</button>
+    <!-- SEND MESSAGE -->
+    <button type="submit" id="sendBtn" aria-label="Send message">
+        ↑
+    </button>
+
+</form>
+
+        <p class="input-disclaimer">
+            G7MASS AI can make mistakes. Verify important information.
+        </p>
+
+    </footer>
+
+</main>
+
+    </div>
+
+ <!-- DOMPurify -->
+<script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
+<!-- Highlight.js CSS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/github-dark.min.css">
+
+<!-- Highlight.js JavaScript -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+
+<!-- Marked Markdown -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!-- G7MASS AI -->
+<script src="ai-assistant.js"></script>
+
+</body>
+
+</html>

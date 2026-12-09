@@ -26,14 +26,38 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/png" href="favicon.png">
 
+
 </head>
 
 <body>
-<!-- LOADING SCREEN -->
+<!-- PREMIUM LOADING SCREEN -->
+
 <div class="loader" id="loader">
-    <h1>G7MASS<span>.</span></h1>
-    <p>Think Beyond. Build the Future.</p>
-    <div class="loader-bar"></div>
+
+    <div class="loader-content">
+
+        <h1 class="loader-logo">
+            G7MASS<span>.</span>
+        </h1>
+
+        <p class="loader-tagline">
+            Think Beyond. Build the Future.
+        </p>
+
+        <div class="loader-animation">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+        <div class="loader-bar">
+            <div class="loader-progress"></div>
+        </div>
+
+        <p class="loader-status">INITIALIZING DIGITAL EXPERIENCE</p>
+
+    </div>
+
 </div>
     <!-- HEADER SECTION -->
     <header class="header">
@@ -59,10 +83,19 @@
     <a href="#products">Products</a>
 
     <a href="#innovation">Innovation</a>
-
+    <a href="hackathon.html" class="nav-hackathon">
+    Hackathon
+</a>
     <a href="#careers">Careers</a>
 
     <a href="#contact">Contact</a>
+  <a href="login.html" class="nav-login" id="navLogin">
+    Login
+</a>
+
+<a href="register.html" class="nav-register" id="navRegister">
+    Create Account
+</a>
 
 </nav>
 
@@ -86,6 +119,27 @@
 <section class="hero" id="home">
 
     <div class="hero-glow"></div>
+    <!-- 3D DIGITAL GLOBE -->
+<div class="hero-visual">
+
+    <div class="globe-container">
+
+        <div class="globe">
+            <div class="globe-grid"></div>
+            <div class="globe-light"></div>
+        </div>
+
+        <div class="globe-orbit orbit-one"></div>
+        <div class="globe-orbit orbit-two"></div>
+        <div class="globe-orbit orbit-three"></div>
+
+        <div class="globe-particle particle-one"></div>
+        <div class="globe-particle particle-two"></div>
+        <div class="globe-particle particle-three"></div>
+
+    </div>
+
+</div>
 
     <div class="container hero-content">
 
@@ -137,7 +191,6 @@
         </div>
 
     </div>
-        </div>
 
     <!-- Floating technology label -->
     <div class="tech-label tech-ai">
@@ -150,7 +203,7 @@
 
 </section>
 
-</section>
+
     <!-- TECHNOLOGY SECTION -->
 
 <!-- ABOUT SECTION -->
@@ -292,28 +345,6 @@
     </div>
 
 </section>
-        <!-- ABOUT SECTION -->
-        <section class="about section" id="about">
-
-            <div class="container">
-
-                <p class="section-label">WHO WE ARE</p>
-
-                <h2>Technology for a Better Future</h2>
-
-                <p class="section-description">
-
-                    G7MASS aims to develop technology products
-                    and services that help individuals,
-                    businesses and communities solve real-world
-                    problems.
-
-                </p>
-
-            </div>
-
-        </section>
-
 
         <!-- TECHNOLOGY SECTION -->
         <section class="technology section" id="businesses">
@@ -378,73 +409,290 @@
             </div>
 
         </section>
-<!-- SOLUTIONS SECTION -->
+        <!-- BUSINESS DETAILS POPUP -->
+<!-- G7MASS INTERACTIVE LEARNING MODAL -->
+
+<div class="business-modal" id="businessModal">
+
+    <div class="business-modal-content">
+
+        <button class="modal-close" id="closeBusinessModal">&times;</button>
+
+        <p class="section-label" id="learningCategory">
+            G7MASS LEARNING CENTER
+        </p>
+
+        <h2 id="businessModalTitle">Explore Technology</h2>
+
+        <p id="businessModalDescription">
+            Discover technology, understand its possibilities and explore how it can help you.
+        </p>
+<!-- INTRODUCTION TO AI -->
+
+<!-- DYNAMIC BUSINESS INTRODUCTION -->
+
+<div class="ai-introduction">
+
+    <p class="section-label">START YOUR LEARNING JOURNEY</p>
+
+    <h2 id="learningIntroTitle">Explore Technology</h2>
+
+    <p id="learningIntroText">
+        Discover technology and understand how it works.
+    </p>
+
+</div>
+<!-- HOW AI WORKS -->
+
+<!-- DYNAMIC HOW IT WORKS SECTION -->
+
+<div class="ai-working">
+
+    <p class="section-label">UNDERSTAND THE TECHNOLOGY</p>
+
+    <h2 id="workingTitle">How Does This Technology Work?</h2>
+
+    <div class="ai-working-grid">
+
+        <div class="working-step">
+            <span>01</span>
+            <h3 id="workingStepTitle1">Step One</h3>
+            <p id="workingStepText1"></p>
+        </div>
+
+        <div class="working-step">
+            <span>02</span>
+            <h3 id="workingStepTitle2">Step Two</h3>
+            <p id="workingStepText2"></p>
+        </div>
+
+        <div class="working-step">
+            <span>03</span>
+            <h3 id="workingStepTitle3">Step Three</h3>
+            <p id="workingStepText3"></p>
+        </div>
+
+        <div class="working-step">
+            <span>04</span>
+            <h3 id="workingStepTitle4">Step Four</h3>
+            <p id="workingStepText4"></p>
+        </div>
+
+    </div>
+
+</div>
+        <div class="learning-sections">
+
+            <div class="learning-card">
+                <h3>📘 What does it mean?</h3>
+                <p id="learningMeaning"></p>
+            </div>
+
+
+
+            <div class="learning-card">
+                <h3>🌍 Real-world Applications</h3>
+                <p id="learningApplications"></p>
+            </div>
+
+            <div class="learning-card">
+                <h3>🎯 Who can use it?</h3>
+                <p id="learningAudience"></p>
+            </div>
+
+        </div>
+        <!-- ADVANTAGES AND CHALLENGES -->
+
+<section class="learning-benefits">
+
+    <p class="section-label">BENEFITS & CONSIDERATIONS</p>
+
+    <h2>Advantages & Challenges</h2>
+
+    <p class="benefits-description">
+        Understand the benefits of this technology and the
+        important challenges to consider before using it.
+    </p>
+
+    <div class="benefits-grid">
+
+        <!-- Advantages -->
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">✦</div>
+
+            <h3>Key Advantages</h3>
+
+            <p id="learningAdvantages">
+                Discover the major benefits of this technology.
+            </p>
+
+        </div>
+
+        <!-- Challenges -->
+
+        <div class="benefit-card">
+
+            <div class="benefit-icon">⚡</div>
+
+            <h3>Challenges & Limitations</h3>
+
+            <p id="learningDisadvantages">
+                Understand the limitations and challenges
+                associated with this technology.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+<!-- TOOLS & TECHNOLOGIES SECTION -->
+
+<section class="learning-tools">
+
+    <p class="section-label">TECHNOLOGY STACK</p>
+
+    <h2>Tools & Technologies</h2>
+
+    <p class="tools-description">
+        Explore the programming languages, platforms and tools
+        used in this technology field.
+    </p>
+
+    <div class="tools-grid" id="learningToolsGrid">
+        <!-- Technology tools will appear here dynamically -->
+    </div>
+
+</section>
+<!-- CAREER OPPORTUNITIES SECTION -->
+
+<section class="learning-careers">
+
+    <p class="section-label">EXPLORE CAREER PATHS</p>
+
+    <h2>Career Opportunities</h2>
+
+    <p class="careers-description">
+        Discover different career roles, understand their responsibilities
+        and explore where your technology skills can take you.
+    </p>
+
+    <div class="careers-grid" id="learningCareersGrid">
+        <!-- Career opportunities will appear here dynamically -->
+    </div>
+
+</section>
+<!-- LEARNING ROADMAP SECTION -->
+
+<section class="learning-roadmap">
+
+    <p class="section-label">YOUR LEARNING JOURNEY</p>
+
+    <h2>Learning Roadmap</h2>
+
+    <p class="roadmap-description">
+        Follow a structured learning path, build essential skills
+        and gradually progress from beginner to advanced level.
+    </p>
+
+    <div class="roadmap-container" id="learningRoadmapGrid">
+        <!-- Learning roadmap will appear here dynamically -->
+    </div>
+
+</section>
+
+        <button class="btn btn-primary" id="businessModalContact">
+            Contact G7MASS →
+        </button>
+
+    </div>
+
+</div>
+<!-- CORPORATE SOLUTIONS SECTION -->
+<!-- CORPORATE SOLUTIONS SECTION -->
 <section class="solutions section" id="solutions">
 
     <div class="container">
 
         <p class="section-label">OUR SOLUTIONS</p>
 
-        <h2>Technology Solutions for a Digital World</h2>
+        <h2 class="section-title">
+            Enterprise Solutions for a <span>Digital Future</span>
+        </h2>
 
         <p class="section-description">
-            Exploring innovative technology solutions
-            to help businesses adapt, grow and transform.
+            Empowering businesses with intelligent technology,
+            secure digital infrastructure and innovative solutions
+            designed for sustainable growth.
         </p>
 
         <div class="services-grid">
 
-            <div class="service-card">
+            <!-- Enterprise AI -->
+            <div class="service-card solution-card" data-solution="ai">
                 <div class="service-icon">🤖</div>
-                <h3>AI & Intelligent Solutions</h3>
+                <h3>Enterprise AI Solutions</h3>
                 <p>
-                    Exploring artificial intelligence,
-                    machine learning and intelligent automation.
+                    Harness artificial intelligence and machine
+                    learning to improve business intelligence,
+                    decision-making and operational efficiency.
                 </p>
             </div>
 
-            <div class="service-card">
-                <div class="service-icon">💻</div>
-                <h3>Enterprise Software</h3>
+            <!-- Business Automation -->
+            <div class="service-card solution-card" data-solution="automation">
+                <div class="service-icon">⚙️</div>
+                <h3>Business Automation</h3>
                 <p>
-                    Developing software concepts and
-                    digital platforms for business needs.
+                    Streamline repetitive workflows and simplify
+                    business operations through intelligent
+                    automation technologies.
                 </p>
             </div>
 
-            <div class="service-card">
+            <!-- Cloud Solutions -->
+            <div class="service-card solution-card" data-solution="cloud">
                 <div class="service-icon">☁️</div>
                 <h3>Cloud Solutions</h3>
                 <p>
-                    Exploring scalable cloud infrastructure
-                    and modern computing technologies.
+                    Explore scalable cloud infrastructure,
+                    modern computing platforms and flexible
+                    digital environments.
                 </p>
             </div>
 
-            <div class="service-card">
+            <!-- Cybersecurity -->
+            <div class="service-card solution-card" data-solution="cybersecurity">
                 <div class="service-icon">🔐</div>
                 <h3>Cybersecurity Solutions</h3>
                 <p>
-                    Focusing on digital security,
-                    data protection and secure systems.
+                    Strengthen digital security through
+                    secure systems, data protection and
+                    modern cybersecurity practices.
                 </p>
             </div>
 
-            <div class="service-card">
-                <div class="service-icon">📊</div>
-                <h3>Data & Analytics</h3>
-                <p>
-                    Turning business data into meaningful
-                    insights and informed decisions.
-                </p>
-            </div>
-
-            <div class="service-card">
+            <!-- Digital Transformation -->
+            <div class="service-card solution-card" data-solution="digital">
                 <div class="service-icon">🌐</div>
                 <h3>Digital Transformation</h3>
                 <p>
-                    Exploring modern digital technologies
-                    to improve business processes.
+                    Modernize business processes with
+                    innovative technologies and digital
+                    transformation strategies.
+                </p>
+            </div>
+
+            <!-- Data Analytics -->
+            <div class="service-card solution-card" data-solution="analytics">
+                <div class="service-icon">📊</div>
+                <h3>Data Analytics</h3>
+                <p>
+                    Transform business data into meaningful
+                    insights to support smarter decisions
+                    and strategic planning.
                 </p>
             </div>
 
@@ -453,6 +701,64 @@
     </div>
 
 </section>
+<!-- END CORPORATE SOLUTIONS SECTION -->
+<!-- CORPORATE SOLUTIONS DETAILS MODAL -->
+<div class="solution-modal" id="solutionModal" aria-hidden="true">
+
+    <div class="solution-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="solutionModalTitle">
+
+        <button
+            class="solution-modal-close"
+            id="closeSolutionModal"
+            type="button"
+            aria-label="Close">
+            &times;
+        </button>
+
+        <p class="section-label">G7MASS CORPORATE SOLUTIONS</p>
+
+        <h2 id="solutionModalTitle"></h2>
+
+        <p id="solutionModalDescription"></p>
+
+        <div class="solution-modal-grid">
+
+            <div class="solution-modal-item">
+                <h3>Key Capabilities</h3>
+                <ul id="solutionModalCapabilities"></ul>
+            </div>
+
+            <div class="solution-modal-item">
+                <h3>Business Benefits</h3>
+                <ul id="solutionModalBenefits"></ul>
+            </div>
+
+            <div class="solution-modal-item">
+                <h3>Real-World Applications</h3>
+                <ul id="solutionModalApplications"></ul>
+            </div>
+
+            <div class="solution-modal-item">
+                <h3>Technologies</h3>
+                <p id="solutionModalTechnologies"></p>
+            </div>
+
+        </div>
+
+        <a href="#contact"
+           class="btn btn-primary"
+           id="solutionModalContact">
+            Discuss This Solution →
+        </a>
+
+    </div>
+
+</div>
+<!-- END CORPORATE SOLUTIONS DETAILS MODAL -->
+<!-- END CORPORATE SOLUTIONS SECTION -->
 <!-- Products & Solutions Section -->
 <section class="products section" id="products">
     <div class="container">
@@ -489,10 +795,9 @@
                     <li>✓ Demand Forecasting (Planned)</li>
                 </ul>
 
-                <a href="#contact" class="btn btn-primary">
-                    Explore Product →
-                </a>
-
+              <a href="smart-inventory.html" class="btn btn-primary">
+    Explore Product →
+</a>
             </div>
 
             <div class="product-visual">
@@ -500,7 +805,7 @@
                 <div class="dashboard-preview">
                     <div class="dashboard-header">
                         <span>G7MASS Dashboard</span>
-                        <span class="dashboard-status">● Active Demo</span>
+                      <span class="dashboard-status">● Product Preview</span>
                     </div>
 
                     <div class="dashboard-box">
@@ -634,9 +939,9 @@
                     <span>Visualization</span>
                 </div>
 
-                <a href="#contact" class="project-link">
-                    Explore Project →
-                </a>
+               <a href="#" class="project-link project-detail-link">
+    Explore Project →
+</a>
             </div>
 
             <!-- PROJECT 3 -->
@@ -665,7 +970,7 @@
         </div>
     </div>
 </section>
-    <!-- Services Section -->
+   <!-- G7MASS SERVICES SECTION -->
 <section class="services section" id="services">
 
     <div class="container">
@@ -673,72 +978,136 @@
         <p class="section-label">WHAT WE DO</p>
 
         <h2 class="section-title">
-            Our <span>Services</span>
+            Technology Services for a <span>Digital Future</span>
         </h2>
 
-       <p class="section-description">
-    Exploring and developing innovative technology solutions
-    designed to help businesses grow, adapt and succeed
-    in the digital world.
-</p>
-
-       <div class="services-grid">
-
-    <div class="service-card">
-        <div class="service-icon">🤖</div>
-        <h3>AI & Machine Learning</h3>
-        <p>
-            Exploring intelligent technologies that automate
-            processes and support smarter decisions.
+        <p class="section-description">
+            G7MASS focuses on building intelligent software,
+            modern digital experiences and technology solutions
+            that help businesses innovate and grow.
         </p>
+
+        <div class="services-grid">
+
+            <!-- AI & Machine Learning -->
+            <div class="service-card">
+
+                <div class="service-icon">🤖</div>
+
+                <h3>AI & Machine Learning</h3>
+
+                <p>
+                    Intelligent applications, AI-powered automation
+                    and machine learning solutions designed to
+                    simplify workflows and support smarter decisions.
+                </p>
+
+                <a href="#contact" class="card-link">
+                    Explore Service →
+                </a>
+
+            </div>
+
+            <!-- Software Development -->
+            <div class="service-card">
+
+                <div class="service-icon">⌘</div>
+
+                <h3>Software Development</h3>
+
+                <p>
+                    Modern web applications, custom software
+                    and digital platforms focused on usability,
+                    performance and scalability.
+                </p>
+
+                <a href="#contact" class="card-link">
+                    Explore Service →
+                </a>
+
+            </div>
+
+            <!-- Cloud Solutions -->
+            <div class="service-card">
+
+                <div class="service-icon">☁</div>
+
+                <h3>Cloud Solutions</h3>
+
+                <p>
+                    Cloud technologies, infrastructure planning
+                    and deployment solutions to support reliable
+                    and scalable digital operations.
+                </p>
+
+                <a href="#contact" class="card-link">
+                    Explore Service →
+                </a>
+
+            </div>
+
+            <!-- Cybersecurity -->
+            <div class="service-card">
+
+                <div class="service-icon">⬡</div>
+
+                <h3>Cybersecurity</h3>
+
+                <p>
+                    Security-focused development, application
+                    protection and data security practices
+                    for safer digital experiences.
+                </p>
+
+                <a href="#contact" class="card-link">
+                    Explore Service →
+                </a>
+
+            </div>
+
+            <!-- Data Analytics -->
+            <div class="service-card">
+
+                <div class="service-icon">▥</div>
+
+                <h3>Data Analytics</h3>
+
+                <p>
+                    Data analysis, visualization and meaningful
+                    insights that help organizations understand
+                    performance and make informed decisions.
+                </p>
+
+                <a href="#contact" class="card-link">
+                    Explore Service →
+                </a>
+
+            </div>
+
+            <!-- IT Consulting -->
+            <div class="service-card">
+
+                <div class="service-icon">◎</div>
+
+                <h3>IT Consulting</h3>
+
+                <p>
+                    Technology guidance, digital strategy
+                    and practical recommendations to help
+                    businesses identify the right solutions.
+                </p>
+
+                <a href="#contact" class="card-link">
+                    Explore Service →
+                </a>
+
+            </div>
+
+        </div>
+
     </div>
 
-    <div class="service-card">
-        <div class="service-icon">⌘</div>
-        <h3>Software Development</h3>
-        <p>
-            Exploring modern, scalable and user-friendly
-            software applications.
-        </p>
-    </div>
-
-    <div class="service-card">
-        <div class="service-icon">☁</div>
-        <h3>Cloud Solutions</h3>
-        <p>
-            Exploring secure cloud infrastructure,
-            deployment and digital platforms.
-        </p>
-    </div>
-
-    <div class="service-card">
-        <div class="service-icon">⬡</div>
-        <h3>Cybersecurity</h3>
-        <p>
-            Exploring digital security, data protection
-            and safer technology experiences.
-        </p>
-    </div>
-
-    <div class="service-card">
-        <div class="service-icon">▥</div>
-        <h3>Data Analytics</h3>
-        <p>
-            Turning data into meaningful insights
-            through analysis and visualization.
-        </p>
-    </div>
-
-    <div class="service-card">
-        <div class="service-icon">◎</div>
-        <h3>IT Consulting</h3>
-        <p>
-            Exploring technology strategies and
-            digital transformation opportunities.
-        </p>
-    </div>
-
-</div>
+</section>
 <!-- CAREERS SECTION -->
 <section class="projects section" id="careers">
 
@@ -797,6 +1166,19 @@
 
 </section>
         <!-- CONTACT SECTION -->
+         <!-- CONTACT SECTION -->
+<section class="contact section" id="contact">
+
+    <div class="container">
+
+        <p class="section-label">GET IN TOUCH</p>
+
+        <h2>Let's Build Something Together.</h2>
+
+        <p class="section-description">
+            Have an idea or technology challenge?
+            Connect with G7MASS.
+        </p>
      <!-- Contact Form -->
 <form class="contact-form" id="contactForm">
 
@@ -807,12 +1189,15 @@
         required
     >
 
-    <input
-        type="email"
-        name="email"
-        placeholder="Your Email"
-        required
-    >
+   <!-- Email Input -->
+<input
+    type="email"
+    name="email"
+    id="contactEmail"
+    placeholder="Your Email"
+    required
+>
+
 
     <input
         type="text"
@@ -833,8 +1218,7 @@
     </button>
 
 </form>
-   <p id="formMessage" class="form-message"></p>
-        </div>
+ <p id="formMessage" class="form-message"></p>
 
     </div>
 
@@ -886,28 +1270,27 @@
     <a href="terms.html">Terms & Conditions</a>
 </div>
 
-            <!-- Technology Links -->
-            <div class="footer-links">
+           <!-- Technology Links -->
+<div class="footer-links">
 
-                <h3>Our Businesses</h3>
+    <h3>Our Businesses</h3>
 
-                <a href="#businesses">Artificial Intelligence</a>
-                <a href="#businesses">Software Development</a>
-                <a href="#businesses">Cloud Computing</a>
-                <a href="#businesses">Cybersecurity</a>
-                <a href="#businesses">Digital Commerce</a>
-                <a href="#businesses">IT Services</a>
+    <a href="#businesses">G7MASS AI</a>
+    <a href="#businesses">G7MASS Software</a>
+    <a href="#businesses">G7MASS Cloud</a>
+    <a href="#businesses">G7MASS Cyber</a>
+    <a href="#businesses">G7MASS Digital Commerce</a>
+    <a href="#businesses">G7MASS Technology Services</a>
 
-            </div>
-
+</div>
            <!-- Contact -->
 <div class="footer-links">
 
     <h3>Connect With Us</h3>
 
 <a href="#contact">Contact Us</a>
-<a href="mailto:championgulam714@gmail.com">
-    championgulam714@gmail.com
+<a href="mailto:g7mass.official@gmail.com">
+    g7mass.official@gmail.com
 </a>
 
 <a href="tel:+919798061117">

@@ -1,0 +1,160 @@
+/* =========================
+   G7MASS AUTHENTICATION
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background:
+        radial-gradient(circle at top right, #172b50, transparent 45%),
+        linear-gradient(135deg, #080d1a, #101b35, #080d1a);
+    color: white;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 460px;
+}
+
+/* LOGO */
+
+.auth-logo {
+    display: block;
+    text-align: center;
+    margin-bottom: 30px;
+
+    color: white;
+    font-size: 32px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.auth-logo span {
+    color: #3987ff;
+}
+
+/* AUTH CARD */
+
+.auth-card {
+    background: rgba(17, 29, 51, 0.88);
+    border: 1px solid rgba(96, 165, 250, 0.18);
+
+    padding: 40px;
+    border-radius: 16px;
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+}
+
+.auth-card h1 {
+    font-size: 27px;
+    margin-bottom: 12px;
+}
+
+.auth-card > p {
+    color: #aab5c8;
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 28px;
+}
+
+/* FORM */
+
+#registerForm, #loginForm{
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+#registerForm input,
+#loginForm input {
+    width: 100%;
+    padding: 15px;
+
+    background: #080f20;
+    border: 1px solid #293b59;
+    border-radius: 7px;
+
+    color: white;
+    font-size: 15px;
+    outline: none;
+
+    transition: 0.3s;
+}
+
+#registerForm input:focus,
+#loginForm input:focus {
+    border-color: #3987ff;
+    box-shadow: 0 0 0 3px rgba(57, 135, 255, 0.12);
+}
+
+#registerForm input::placeholder,
+#loginForm input::placeholder {
+    color: #8995aa;
+}
+
+/* BUTTON */
+
+#registerForm button,
+#loginForm button {
+    padding: 15px;
+
+    background: linear-gradient(135deg, #3987ff, #6d5dfc);
+    border: none;
+    border-radius: 7px;
+
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#registerForm button:hover,
+#loginForm button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(57, 135, 255, 0.25);
+}
+
+/* LOGIN LINK */
+
+.auth-switch {
+    margin-top: 25px;
+    text-align: center;
+    color: #aab5c8;
+    font-size: 14px;
+}
+
+.auth-switch a {
+    color: #60a5fa;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .auth-card {
+        padding: 28px 22px;
+    }
+
+    .auth-card h1 {
+        font-size: 23px;
+    }
+}

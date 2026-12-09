@@ -351,8 +351,1149 @@
     }
 }
 
-    </style>
+/* Admin Management Section */
 
+#adminManagementSection {
+    margin-bottom: 35px;
+}
+
+#adminManagementSection .contacts-container {
+    max-width: 100%;
+}
+
+#adminManagementSection h3 {
+    color: #60a5fa;
+    margin: 20px 0 15px;
+}
+
+#createAdminForm {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#createAdminForm input {
+    flex: 1;
+    min-width: 220px;
+    padding: 14px;
+    border: 1px solid #334155;
+    border-radius: 8px;
+    background: #0f172a;
+    color: white;
+    outline: none;
+}
+
+#createAdminForm input:focus {
+    border-color: #3b82f6;
+}
+
+#createAdminForm button {
+    padding: 14px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#createAdminForm button:hover {
+    background: #1d4ed8;
+}
+
+#adminManagementMessage {
+    margin: 15px 0;
+    color: #60a5fa;
+}
+
+#adminList {
+    margin-top: 20px;
+    color: #cbd5e1;
+}
+/* =================================
+   PROFESSIONAL ADMIN MANAGEMENT
+================================= */
+
+#adminManagementSection .contacts-container {
+    background: linear-gradient(145deg, #1e293b, #172033);
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+#adminManagementSection h2 {
+    font-size: 26px;
+    color: #60a5fa;
+    margin-bottom: 10px;
+}
+
+#adminManagementSection h3 {
+    font-size: 19px;
+    color: #e2e8f0;
+    margin: 25px 0 15px;
+}
+
+#adminManagementSection hr {
+    border: none;
+    border-top: 1px solid #334155;
+    margin: 30px 0;
+}
+
+/* Admin Account Cards */
+
+#adminList > div {
+    background: #0f172a !important;
+    border: 1px solid #334155;
+    border-radius: 14px !important;
+    padding: 24px !important;
+    margin: 18px 0 !important;
+    transition: 0.3s ease;
+}
+
+#adminList > div:hover {
+    border-color: #3b82f6;
+    transform: translateY(-3px);
+}
+
+#adminList h4 {
+    font-size: 20px;
+    color: #f8fafc;
+    margin-bottom: 8px;
+}
+
+#adminList p {
+    color: #94a3b8;
+    margin: 10px 0;
+}
+
+/* Admin Buttons */
+
+#adminList button {
+    border: none;
+    border-radius: 8px;
+    padding: 11px 18px !important;
+    margin-top: 12px;
+    background: #2563eb;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#adminList button:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+/* Permission Section */
+
+#adminList h4 + div {
+    margin-top: 15px;
+}
+
+#adminList label {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    color: #cbd5e1;
+    font-size: 15px;
+    padding: 9px 0;
+    cursor: pointer;
+}
+
+#adminList input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    accent-color: #3b82f6;
+    cursor: pointer;
+}
+
+/* Create Admin Form */
+
+#createAdminForm input {
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+}
+
+#createAdminForm button {
+    background: #2563eb;
+    border-radius: 8px;
+    color: white;
+    font-weight: 600;
+    padding: 13px 22px;
+    border: none;
+    cursor: pointer;
+}
+
+#createAdminForm button:hover {
+    background: #1d4ed8;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    #adminManagementSection .contacts-container {
+        padding: 18px;
+    }
+
+    #adminList > div {
+        padding: 18px !important;
+    }
+
+    #adminList button {
+        width: 100%;
+    }
+
+}
+/* Activity Logs Refresh Button */
+#refreshActivityLogs {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 22px;
+    margin: 15px 0 20px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+}
+
+#refreshActivityLogs:hover {
+    background: linear-gradient(135deg, #1d4ed8, #4338ca);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+}
+
+#refreshActivityLogs:active {
+    transform: translateY(0);
+}
+
+#refreshActivityLogs:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 3px;
+}
+/* Activity Logs Container */
+#activityLogsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+/* Premium Activity Log Cards */
+
+#activityLogsList,
+#archivedLogsList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 18px;
+    margin-top: 22px;
+}
+
+.activity-log-card {
+    position: relative;
+    background: linear-gradient(145deg, #1e293b, #111827);
+    border: 1px solid #334155;
+    border-radius: 14px;
+    padding: 22px;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.activity-log-card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6;
+    box-shadow: 0 12px 28px rgba(37, 99, 235, 0.15);
+}
+
+/* Admin Username */
+
+.activity-log-card h3 {
+    color: #f8fafc;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+/* Activity Details */
+
+.activity-log-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 8px;
+    overflow-wrap: anywhere;
+}
+
+/* Activity Type Badge */
+
+.activity-log-card .activity-action {
+    display: inline-block;
+    padding: 6px 11px;
+    border-radius: 7px;
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+}
+
+/* Activity Timestamp */
+
+.activity-log-card p:last-of-type {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #334155;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+/* Restore Button Alignment */
+
+.activity-log-card .restore-one-btn {
+    margin-top: 12px;
+    width: 100%;
+}
+/* Activity Log Message */
+#activityLogsMessage {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-top: 12px;
+}
+/* Activity Type */
+.activity-action {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    background: #334155;
+    color: #e2e8f0;
+}
+/* Activity Type Colors */
+
+/* Admin Created */
+.activity-created {
+    background: rgba(34, 197, 94, 0.15);
+    color: #4ade80;
+}
+
+/* Admin Activated */
+.activity-activated {
+    background: rgba(59, 130, 246, 0.15);
+    color: #60a5fa;
+}
+
+/* Admin Deactivated */
+.activity-deactivated {
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+}
+
+/* Permissions Updated */
+.activity-permissions {
+    background: rgba(168, 85, 247, 0.15);
+    color: #c084fc;
+}
+
+/* Contact Updated */
+.activity-updated {
+    background: rgba(234, 179, 8, 0.15);
+    color: #facc15;
+}
+
+/* Contact Deleted */
+.activity-deleted {
+    background: rgba(249, 115, 22, 0.15);
+    color: #fb923c;
+}
+/* Clear Activity Logs Bin Button */
+.clear-logs-btn {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.clear-logs-btn:hover {
+    background: #991b1b;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(220, 38, 38, 0.3);
+}
+
+.clear-logs-btn:active {
+    transform: scale(0.92);
+}
+/* Professional Activity Log Buttons */
+
+.logs-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    margin: 8px 6px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    color: white;
+}
+
+.logs-action-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.15);
+}
+
+.logs-action-btn:active {
+    transform: scale(0.97);
+}
+
+.archived-logs-btn {
+    background: #334155;
+    border-color: #475569;
+}
+
+.restore-all-btn {
+    background: #047857;
+    border-color: #059669;
+}
+
+.back-logs-btn {
+    background: #334155;
+    border-color: #64748b;
+}
+
+.restore-one-btn {
+    background: #2563eb;
+    border-color: #3b82f6;
+    padding: 9px 16px;
+    margin-top: 12px;
+}
+
+.clear-logs-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 9px;
+    background: #475569;
+    color: white;
+    border: 1px solid #64748b;
+    font-size: 19px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.clear-logs-btn:hover {
+    background: #dc2626;
+    transform: translateY(-2px);
+}
+/* =================================
+   G7MASS HACKATHON TOOLBAR
+================================= */
+
+.hackathon-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+/* Search Box */
+
+.hackathon-search-box {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 260px;
+    max-width: 650px;
+    height: 52px;
+    padding: 0 15px;
+    border: 1px solid rgba(0, 220, 255, 0.2);
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.04);
+    transition: 0.3s ease;
+}
+
+.hackathon-search-box:focus-within {
+    border-color: #00d9ff;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.12);
+}
+
+.search-icon {
+    font-size: 25px;
+    color: #00d9ff;
+    margin-right: 12px;
+}
+
+.hackathon-search-box input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 14px;
+}
+
+.hackathon-search-box input::placeholder {
+    color: #8995a5;
+}
+
+
+/* Refresh Button */
+
+.hackathon-refresh-button {
+    height: 52px;
+    padding: 0 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px solid rgba(0, 217, 255, 0.35);
+    border-radius: 12px;
+    background: rgba(0, 217, 255, 0.09);
+    color: #00d9ff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.hackathon-refresh-button:hover {
+    background: #00d9ff;
+    color: #07111d;
+    box-shadow: 0 0 18px rgba(0, 217, 255, 0.25);
+    transform: translateY(-2px);
+}
+
+.hackathon-refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.refresh-icon {
+    font-size: 21px;
+    transition: transform 0.5s ease;
+}
+
+.hackathon-refresh-button:hover .refresh-icon {
+    transform: rotate(180deg);
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+
+    .hackathon-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .hackathon-refresh-button {
+        width: 100%;
+    }
+
+}
+@keyframes hackathonSpin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+/* G7MASS HACKATHON STATS - ENTERPRISE LAYOUT */
+
+#hackathonManagementSection .hackathon-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    width: 100%;
+    margin: 30px 0;
+    align-items: stretch;
+}
+
+#hackathonManagementSection .hackathon-stats .stats-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 150px;
+    margin: 0;
+    padding: 25px;
+    box-sizing: border-box;
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #1e293b, #172033);
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+#hackathonManagementSection .hackathon-stats .stats-card:hover {
+    transform: translateY(-5px);
+    border-color: #60a5fa;
+}
+
+#hackathonManagementSection .hackathon-stats h3 {
+    font-size: 15px;
+    color: #a5b4c7;
+    margin-bottom: 18px;
+}
+
+#hackathonManagementSection .hackathon-stats h1 {
+    font-size: 38px;
+    color: #60a5fa;
+    margin: 0;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #hackathonManagementSection .hackathon-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Mobile */
+@media (max-width: 550px) {
+    #hackathonManagementSection .hackathon-stats {
+        grid-template-columns: 1fr;
+    }
+}
+/* HACKATHON REGISTRATION CARDS */
+
+#hackathonRegistrationsList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 25px;
+}
+
+.hackathon-registration-card {
+    background: linear-gradient(145deg, #1e293b, #172033);
+    border: 1px solid rgba(148, 163, 184, 0.2);
+    border-radius: 16px;
+    padding: 25px;
+    transition: 0.3s ease;
+}
+
+.hackathon-registration-card:hover {
+    transform: translateY(-4px);
+    border-color: #60a5fa;
+}
+
+.hackathon-registration-card h3 {
+    color: #60a5fa;
+    font-size: 22px;
+    margin-bottom: 20px;
+}
+
+.hackathon-registration-card p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 10px 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    #hackathonRegistrationsList {
+        grid-template-columns: 1fr;
+    }
+}
+/* =====================================
+   G7MASS HACKATHON EXPORT - PREMIUM UI
+===================================== */
+
+#hackathonManagementSection .hackathon-export-buttons {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 25px 0;
+    padding: 20px;
+    background: linear-gradient(135deg, #111c2e, #0b1424);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 14px;
+}
+
+#hackathonManagementSection .export-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-width: 170px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: linear-gradient(135deg, #0c4a6e, #075985);
+    color: #f0f9ff;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(2, 132, 199, 0.12);
+    transition: all 0.25s ease;
+}
+
+#hackathonManagementSection .export-button:hover {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+    box-shadow: 0 9px 22px rgba(2, 132, 199, 0.25);
+}
+
+#hackathonManagementSection .export-button:active {
+    transform: translateY(0);
+}
+
+#hackathonManagementSection .export-button:focus-visible {
+    outline: 3px solid rgba(56, 189, 248, 0.4);
+    outline-offset: 3px;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 600px) {
+    #hackathonManagementSection .hackathon-export-buttons {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 15px;
+    }
+
+    #hackathonManagementSection .export-button {
+        width: 100%;
+    }
+}
+/* =====================================
+   G7MASS CAREERS MANAGEMENT - PREMIUM UI
+===================================== */
+
+#careersManagementSection {
+    margin-top: 35px;
+}
+
+#careersManagementSection .contacts-container {
+    padding: 30px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #111827, #0b1220);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.25);
+}
+
+#careersManagementSection h2 {
+    color: #f8fafc;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+#careersManagementSection > .contacts-container > p {
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+/* Statistics Cards */
+
+#careersManagementSection .hackathon-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 28px 0;
+}
+
+#careersManagementSection .stats-card {
+    background: rgba(30, 41, 59, 0.75);
+    border: 1px solid rgba(148, 163, 184, 0.16);
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.3s ease;
+}
+
+#careersManagementSection .stats-card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+}
+
+#careersManagementSection .stats-card h3 {
+    color: #94a3b8;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+#careersManagementSection .stats-card h1 {
+    color: #38bdf8;
+    font-size: 32px;
+    margin-top: 12px;
+}
+
+/* Search Bar */
+
+#careersManagementSection .search-container {
+    display: flex;
+    gap: 12px;
+    margin: 25px 0 16px;
+}
+
+#careersManagementSection #searchCareerApplications {
+    flex: 1;
+    min-width: 0;
+    height: 50px;
+    padding: 0 18px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #f8fafc;
+    font-size: 14px;
+    outline: none;
+    transition: 0.3s ease;
+}
+
+#careersManagementSection #searchCareerApplications:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+#careersManagementSection #searchCareerApplications::placeholder {
+    color: #64748b;
+}
+
+/* Refresh Button */
+
+#careersManagementSection #refreshCareerApplications {
+    width: 50px;
+    height: 50px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #38bdf8;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#careersManagementSection #refreshCareerApplications:hover {
+    background: #0c4a6e;
+    transform: rotate(90deg);
+}
+
+/* Category and Status Filters */
+
+#careersManagementSection .filter-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#careersManagementSection .filter-container select {
+    width: 100%;
+    height: 48px;
+    padding: 0 15px;
+    border-radius: 10px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: #e2e8f0;
+    font-size: 14px;
+    cursor: pointer;
+    outline: none;
+}
+
+#careersManagementSection .filter-container select:focus {
+    border-color: #38bdf8;
+}
+
+/* Export Buttons */
+
+#careersManagementSection .hackathon-export-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+#careersManagementSection .export-button {
+    padding: 12px 20px;
+    border-radius: 9px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    background: rgba(14, 116, 144, 0.15);
+    color: #7dd3fc;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#careersManagementSection .export-button:hover {
+    background: #075985;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Applications Message */
+
+#careersManagementSection #careersMessage {
+    color: #94a3b8;
+    font-size: 14px;
+    margin: 20px 0;
+}
+
+/* Application Cards */
+
+#careersManagementSection #careerApplicationsList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+#careersManagementSection .hackathon-registration-card {
+    background: #111c2e;
+    border: 1px solid #26364d;
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.3s ease;
+    min-width: 0;
+}
+
+#careersManagementSection .hackathon-registration-card:hover {
+    border-color: #38bdf8;
+    transform: translateY(-3px);
+}
+
+#careersManagementSection .hackathon-registration-card h3 {
+    color: #f8fafc;
+    font-size: 19px;
+    margin-bottom: 16px;
+}
+
+#careersManagementSection .hackathon-registration-card p {
+    color: #cbd5e1;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+    margin: 7px 0;
+}
+
+/* Application Action Buttons */
+
+#careersManagementSection .hackathon-registration-card button {
+    padding: 10px 15px;
+    margin: 12px 8px 0 0;
+    border: none;
+    border-radius: 8px;
+    background: #0369a1;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#careersManagementSection .hackathon-registration-card button:hover {
+    background: #0284c7;
+}
+
+#careersManagementSection .hackathon-registration-card select {
+    padding: 10px;
+    margin-top: 12px;
+    border-radius: 8px;
+    border: 1px solid #334155;
+    background: #0f172a;
+    color: white;
+}
+
+/* Responsive Design */
+
+@media (max-width: 900px) {
+    #careersManagementSection .hackathon-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #careersManagementSection #careerApplicationsList {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    #careersManagementSection .contacts-container {
+        padding: 18px;
+    }
+
+    #careersManagementSection .filter-container {
+        grid-template-columns: 1fr;
+    }
+
+    #careersManagementSection .hackathon-stats {
+        gap: 10px;
+    }
+
+    #careersManagementSection .stats-card {
+        padding: 15px;
+    }
+
+    #careersManagementSection .stats-card h1 {
+        font-size: 25px;
+    }
+
+    #careersManagementSection .hackathon-export-buttons {
+        flex-direction: column;
+    }
+
+    #careersManagementSection .export-button {
+        width: 100%;
+    }
+}
+/* G7MASS CAREER OPPORTUNITY FORM */
+
+#careersManagementSection #careerOpportunityForm {
+    background: rgba(255, 255, 255, 0.025);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 25px;
+    margin: 20px 0;
+}
+
+#careersManagementSection .career-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 18px;
+}
+
+#careersManagementSection #careerOpportunityForm label {
+    display: block;
+    margin: 14px 0 8px;
+    font-weight: 600;
+    color: #d7e2f0;
+}
+
+#careersManagementSection #careerOpportunityForm input,
+#careersManagementSection #careerOpportunityForm select,
+#careersManagementSection #careerOpportunityForm textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: #fff;
+    background: #111827;
+    border: 1px solid rgba(255, 255, 255, 0.13);
+    border-radius: 9px;
+    outline: none;
+    font: inherit;
+}
+
+#careersManagementSection #careerOpportunityForm input:focus,
+#careersManagementSection #careerOpportunityForm select:focus,
+#careersManagementSection #careerOpportunityForm textarea:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+#careersManagementSection .career-form-buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#careersManagementSection .career-form-buttons button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    background: #0284c7;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+#careersManagementSection #cancelOpportunityEdit {
+    background: #475569;
+}
+
+#careersManagementSection #opportunityFormMessage {
+    margin-top: 15px;
+}
+
+#careersManagementSection #careerOpportunitiesList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+@media (max-width: 700px) {
+    #careersManagementSection .career-form-grid,
+    #careersManagementSection #careerOpportunitiesList {
+        grid-template-columns: 1fr;
+    }
+
+    #careersManagementSection #careerOpportunityForm {
+        padding: 16px;
+    }
+}
+/* CAREER OPPORTUNITY CARDS */
+
+#careersManagementSection .career-opportunity-card {
+    background: linear-gradient(145deg, #172033, #101827);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 22px;
+    transition: 0.3s ease;
+}
+
+#careersManagementSection .career-opportunity-card:hover {
+    transform: translateY(-4px);
+    border-color: #38bdf8;
+}
+
+#careersManagementSection .career-opportunity-card h3 {
+    color: #38bdf8;
+    font-size: 19px;
+    margin-bottom: 14px;
+}
+
+#careersManagementSection .career-opportunity-card p {
+    color: #cbd5e1;
+    line-height: 1.6;
+    margin: 9px 0;
+    overflow-wrap: anywhere;
+}
+
+#careersManagementSection .edit-opportunity-btn {
+    background: #0284c7;
+    color: white;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 7px;
+    margin-top: 15px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+#careersManagementSection .edit-opportunity-btn:hover {
+    background: #0369a1;
+}
+    </style>
+<link rel="stylesheet" href="admin-dashboard.css">
 </head>
 
 <body>
@@ -370,7 +1511,105 @@
         <h2>Welcome, Administrator!</h2>
 
         <p>Manage your G7MASS website contact messages.</p>
-<div class="stats-card">
+
+      <!-- Super Admin Management Section -->
+<section id="adminManagementSection" hidden>
+
+    <div class="contacts-container">
+
+        <h2>Admin Management</h2>
+
+        <p>Create and manage G7MASS administrator accounts.</p>
+
+        <!-- Create Admin Form -->
+        <h3>Create New Admin</h3>
+
+        <form id="createAdminForm">
+
+            <input
+                type="text"
+                id="newAdminUsername"
+                placeholder="Enter Admin Username"
+                minlength="3"
+                maxlength="50"
+                required
+            >
+
+            <input
+                type="password"
+                id="newAdminPassword"
+                placeholder="Enter Admin Password (minimum 7 characters)"
+                minlength="7"
+                maxlength="72"
+                required
+            >
+
+            <button type="submit">
+                Create Admin
+            </button>
+
+        </form>
+
+        <p id="adminManagementMessage"></p>
+
+        <hr>
+
+        <!-- Admin Accounts List -->
+        <h3>Existing Admin Accounts</h3>
+
+        <div id="adminList">
+            Loading admin accounts...
+        </div>
+
+    </div>
+    <!-- Admin Activity Logs -->
+<section id="activityLogsSection">
+
+    <h2>Admin Activity Logs</h2>
+
+    <p>Monitor activities performed by Admin accounts.</p>
+
+   <button id="refreshActivityLogs">
+    <span>↻</span>
+    Refresh Activity Logs
+</button>
+
+<button id="clearActivityLogs" class="clear-logs-btn" title="Archive Activity Logs" aria-label="Archive Activity Logs">
+    📦
+</button>
+<button id="viewArchivedLogs" class="logs-action-btn archived-logs-btn">
+    📁 Archived Logs
+</button>
+
+    <div id="activityLogsMessage"></div>
+    <div id="activityLogsList"></div>
+
+
+</section>
+
+<!-- Archived Activity Logs -->
+<section id="archivedLogsSection" hidden>
+
+    <h2>Archived Activity Logs</h2>
+
+    <p>View and restore previously archived activity logs.</p>
+
+   <button id="restoreAllArchivedLogs" class="logs-action-btn restore-all-btn">
+    ↩ Restore All Logs
+</button>
+
+<button id="backToActivityLogs" class="logs-action-btn back-logs-btn">
+    ← Back to Activity Logs
+</button>
+
+    <div id="archivedLogsMessage"></div>
+
+    <div id="archivedLogsList"></div>
+
+</section>
+
+</section>
+        <div class="stats-card">
 
     <h3>Total Contact Messages</h3>
     <h1 id="totalContacts">0</h1>
@@ -390,7 +1629,353 @@
     <h1 id="unreadContacts">0</h1>
 
 </div>
+<!-- Additional Dashboard Statistics -->
 
+<div class="stats-card">
+    <h3>Total Registered Users</h3>
+    <h1 id="totalUsers">0</h1>
+</div>
+
+<div class="stats-card">
+    <h3>Total Admins</h3>
+    <h1 id="totalAdmins">0</h1>
+</div>
+
+<div class="stats-card">
+    <h3>Total Activities</h3>
+    <h1 id="totalActivities">0</h1>
+</div>
+
+
+<!-- G7MASS HACKATHON MANAGEMENT -->
+
+<section id="hackathonManagementSection" hidden>
+
+    <div class="contacts-container">
+
+        <h2>🏆 Hackathon Management</h2>
+
+        <p>
+            Manage G7MASS Hackathon Season 1 registrations,
+            participants and finalists.
+        </p>
+
+        <!-- Hackathon Statistics -->
+
+        <div class="hackathon-stats">
+
+            <div class="stats-card">
+                <h3>Total Registrations</h3>
+                <h1 id="totalHackathonRegistrations">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Solo Participants</h3>
+                <h1 id="totalSoloParticipants">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Team Registrations</h3>
+                <h1 id="totalTeamRegistrations">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Top 20 Finalists</h3>
+                <h1 id="totalFinalists">0</h1>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <h2>Hackathon Registrations</h2>
+        <div class="hackathon-export-buttons">
+
+    <button
+        type="button"
+        id="exportHackathonCSV"
+        class="export-button"
+    >
+        📄 Export CSV
+    </button>
+
+    <button
+        type="button"
+        id="exportHackathonExcel"
+        class="export-button"
+    >
+        📊 Export Excel
+    </button>
+
+</div>
+
+        <div id="hackathonMessage">
+            Loading hackathon registrations...
+        </div>
+
+        <div id="hackathonRegistrationsList"></div>
+
+    </div>
+
+</section>
+
+ <!-- G7MASS CAREERS MANAGEMENT -->
+
+<section id="careersManagementSection" hidden>
+
+    <div class="contacts-container">
+
+        <h2>💼 Careers Management</h2>
+
+        <p>
+            Manage student programs, internship applications
+            and career opportunities at G7MASS.
+        </p>
+
+        <!-- Career Statistics -->
+
+        <div class="hackathon-stats">
+
+            <div class="stats-card">
+                <h3>Total Applications</h3>
+                <h1 id="totalCareerApplications">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Student Applications</h3>
+                <h1 id="totalStudentApplications">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Internship Applications</h3>
+                <h1 id="totalInternshipApplications">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Career Applications</h3>
+                <h1 id="totalJobApplications">0</h1>
+            </div>
+
+        </div>
+
+        <hr>
+        <hr>
+
+<h2>🎯 Career Opportunities Management</h2>
+
+<p>Create and manage student programs, internships and job openings.</p>
+
+<form id="careerOpportunityForm">
+
+    <input type="hidden" id="opportunityEditId">
+
+    <div class="career-form-grid">
+
+        <div>
+            <label>Opportunity Category</label>
+            <select id="opportunityType" required>
+                <option value="">Select Category</option>
+                <option value="Student">Student Program</option>
+                <option value="Internship">Internship</option>
+                <option value="Career">Career / Job</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Opportunity Title</label>
+            <input
+                type="text"
+                id="opportunityTitle"
+                maxlength="150"
+                placeholder="e.g. AI/ML Intern"
+                required
+            >
+        </div>
+
+        <div>
+            <label>Work Mode</label>
+            <select id="opportunityWorkMode">
+                <option value="Remote">Remote</option>
+                <option value="On-site">On-site</option>
+                <option value="Hybrid">Hybrid</option>
+            </select>
+        </div>
+
+        <div>
+            <label>Location</label>
+            <input
+                type="text"
+                id="opportunityLocation"
+                placeholder="e.g. Remote / Bhopal"
+            >
+        </div>
+
+        <div>
+            <label>Duration</label>
+            <input
+                type="text"
+                id="opportunityDuration"
+                placeholder="e.g. 3 Months"
+            >
+        </div>
+
+        <div>
+            <label>Application Deadline</label>
+            <input type="date" id="opportunityDeadline">
+        </div>
+
+        <div>
+            <label>Publication Status</label>
+            <select id="opportunityStatus">
+                <option value="Draft">Draft</option>
+                <option value="Published">Published</option>
+                <option value="Closed">Closed</option>
+            </select>
+        </div>
+
+    </div>
+
+    <label>Description</label>
+    <textarea
+        id="opportunityDescription"
+        rows="5"
+        maxlength="3000"
+        placeholder="Describe this opportunity..."
+        required
+    ></textarea>
+
+    <label>Eligibility</label>
+    <textarea
+        id="opportunityEligibility"
+        rows="2"
+        placeholder="Who can apply?"
+    ></textarea>
+
+    <label>Requirements (One per line)</label>
+    <textarea
+        id="opportunityRequirements"
+        rows="4"
+        placeholder="Basic programming knowledge&#10;Good communication skills"
+    ></textarea>
+
+    <div class="career-form-buttons">
+        <button type="submit" id="saveOpportunityBtn">
+            Create Opportunity
+        </button>
+
+        <button type="button" id="cancelOpportunityEdit" hidden>
+            Cancel Edit
+        </button>
+    </div>
+
+    <p id="opportunityFormMessage"></p>
+
+</form>
+
+<hr>
+
+<h2>📋 Existing Opportunities</h2>
+
+<div class="search-container">
+    <input
+        type="text"
+        id="searchCareerOpportunities"
+        placeholder="Search opportunities..."
+    >
+
+    <select id="careerOpportunityTypeFilter">
+        <option value="">All Categories</option>
+        <option value="Student">Students</option>
+        <option value="Internship">Internships</option>
+        <option value="Career">Careers</option>
+    </select>
+
+    <select id="careerOpportunityStatusFilter">
+        <option value="">All Statuses</option>
+        <option value="Draft">Draft</option>
+        <option value="Published">Published</option>
+        <option value="Closed">Closed</option>
+    </select>
+</div>
+
+<div id="careerOpportunitiesList">
+    Loading opportunities...
+</div>
+        <h2>Applications Management</h2>
+
+        <!-- Search -->
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchCareerApplications"
+                placeholder="Search by name, email or opportunity..."
+            >
+
+            <button
+                type="button"
+                id="refreshCareerApplications"
+                class="refresh-button"
+            >
+                ↻
+            </button>
+
+        </div>
+
+        <!-- Filters -->
+
+        <div class="filter-container">
+
+            <select id="careerTypeFilter">
+                <option value="">All Categories</option>
+                <option value="Student">Students</option>
+                <option value="Internship">Internships</option>
+                <option value="Career">Careers</option>
+            </select>
+
+            <select id="careerStatusFilter">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="Reviewing">Reviewing</option>
+                <option value="Shortlisted">Shortlisted</option>
+                <option value="Selected">Selected</option>
+                <option value="Rejected">Rejected</option>
+            </select>
+
+        </div>
+
+        <!-- Export -->
+
+        <div class="hackathon-export-buttons">
+
+            <button
+                type="button"
+                id="exportCareersCSV"
+                class="export-button"
+            >
+                📄 Export CSV
+            </button>
+
+            <button
+                type="button"
+                id="exportCareersExcel"
+                class="export-button"
+            >
+                📊 Export Excel
+            </button>
+
+        </div>
+
+        <div id="careersMessage">
+            Loading career applications...
+        </div>
+
+        <div id="careerApplicationsList"></div>
+
+    </div>
+
+</section>
         <div class="contacts-container">
 
 
@@ -400,7 +1985,6 @@
             </div>
 <!-- Search and Refresh Controls -->
 <div class="search-container">
-
     <input
         type="text"
         id="searchMessages"
@@ -446,8 +2030,10 @@
 
 </div>
 
-    </main>
-<script src="dashboard.js"></script>
-</body>
+   </main>
+   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
+<script src="dashboard.js"></script>
+
+</body>
 </html>

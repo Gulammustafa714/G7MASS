@@ -1,5 +1,18 @@
 // Get Admin Authentication Token
 const token = sessionStorage.getItem("adminToken");
+// Admin Role and Permissions
+let adminRole = "admin";
+
+let adminPermissions = {
+    viewContacts: false,
+    updateContacts: false,
+    deleteContacts: false,
+    viewHackathon: false,
+    viewCareers: false,
+    manageCareers: false,
+    updateCareerApplications: false,
+    deleteCareerApplications: false
+};
 
 // Check whether admin is logged in
 if (!token) {
@@ -10,6 +23,10 @@ if (!token) {
 const totalContacts = document.getElementById("totalContacts");
 const readContacts = document.getElementById("readContacts");
 const unreadContacts = document.getElementById("unreadContacts");
+// Additional Dashboard Statistics Elements
+const totalUsers = document.getElementById("totalUsers");
+const totalAdmins = document.getElementById("totalAdmins");
+const totalActivities = document.getElementById("totalActivities");
 // Pagination Elements
 const previousPage = document.getElementById("previousPage");
 const nextPage = document.getElementById("nextPage");
@@ -114,7 +131,439 @@ messageFilter.addEventListener("change", () => {
     currentPage = 1;
     filterMessages();
 });
+// Load Admin Role and Permissions
+async function loadAdminDetails() {
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/admin/me",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
 
+        if (response.status === 401) {
+            sessionStorage.removeItem("adminToken");
+            window.location.href = "admin.html";
+            return false;
+        }
+
+        if (!response.ok) {
+            throw new Error("Unable to load admin details.");
+        }
+
+        const data = await response.json();
+
+        adminRole = data.admin.role;
+
+       adminPermissions = {
+    viewContacts: data.admin.permissions?.viewContacts || false,
+    updateContacts: data.admin.permissions?.updateContacts || false,
+    deleteContacts: data.admin.permissions?.deleteContacts || false,
+    viewHackathon: data.admin.permissions?.viewHackathon || false,
+    viewCareers: data.admin.permissions?.viewCareers || false,
+    manageCareers: data.admin.permissions?.manageCareers || false,
+    updateCareerApplications: data.admin.permissions?.updateCareerApplications || false,
+    deleteCareerApplications: data.admin.permissions?.deleteCareerApplications || false
+};
+
+        console.log("Admin Role:", adminRole);
+        console.log("Admin Permissions:", adminPermissions);
+
+        return true;
+
+    } catch (error) {
+        console.error("Admin details error:", error);
+        return false;
+    }
+}
+// Load Dashboard Statistics
+async function loadDashboardStats() {
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/admin/dashboard-stats",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Unable to load dashboard statistics.");
+        }
+
+        const data = await response.json();
+
+        // Update Statistics Cards
+        totalUsers.textContent = data.stats.totalUsers;
+        totalContacts.textContent = data.stats.totalContacts;
+        readContacts.textContent = data.stats.readContacts;
+        unreadContacts.textContent = data.stats.unreadContacts;
+        totalAdmins.textContent = data.stats.totalAdmins;
+        totalActivities.textContent = data.stats.totalActivities;
+
+        console.log("Dashboard Statistics Loaded:", data.stats);
+
+    } catch (error) {
+
+        console.error("Dashboard Statistics Error:", error);
+
+    }
+}
+
+// Load Admin Accounts
+async function loadAdminAccounts() {
+
+    const adminList = document.getElementById("adminList");
+
+    if (!adminList) return;
+
+    try {
+        const response = await fetch(
+            "http://localhost:5000/api/admin/manage",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load Admin accounts.");
+        }
+
+        adminList.replaceChildren();
+
+        data.admins.forEach(admin => {
+
+            const card = document.createElement("div");
+
+            card.style.padding = "15px";
+            card.style.marginBottom = "12px";
+            card.style.background = "#1e293b";
+            card.style.borderRadius = "8px";
+
+            const username = document.createElement("h4");
+            username.textContent = admin.username;
+
+            const role = document.createElement("p");
+            role.textContent = `Role: ${admin.role}`;
+
+           const status = document.createElement("p");
+
+status.textContent = admin.isActive
+    ? "Status: Active"
+    : "Status: Inactive";
+
+card.append(username, role, status);
+
+// Do not allow changing Super Admin status
+if (admin.role !== "superadmin") {
+
+    const statusButton = document.createElement("button");
+
+    statusButton.textContent = admin.isActive
+        ? "Deactivate Admin"
+        : "Activate Admin";
+
+    statusButton.style.marginTop = "10px";
+    statusButton.style.padding = "10px 15px";
+    statusButton.style.cursor = "pointer";
+
+    statusButton.addEventListener("click", async () => {
+
+        try {
+            const response = await fetch(
+                `http://localhost:5000/api/admin/manage/${admin._id}/status`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        isActive: !admin.isActive
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message);
+            }
+
+            loadAdminAccounts();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+
+    card.appendChild(statusButton);
+}
+// Permission Management for Regular Admins
+if (admin.role === "admin") {
+
+    const permissions = admin.permissions || {};
+
+    const permissionBox = document.createElement("div");
+
+    permissionBox.style.marginTop = "15px";
+
+    const permissionTitle = document.createElement("h4");
+    permissionTitle.textContent = "Admin Permissions";
+
+    permissionBox.appendChild(permissionTitle);
+
+  const permissionOptions = [
+    { key: "viewContacts", label: "View Contact Messages" },
+    { key: "updateContacts", label: "Update Read/Unread Status" },
+    { key: "deleteContacts", label: "Delete Contact Messages" },
+
+    { key: "viewHackathon", label: "View Hackathon Registrations" },
+
+    { key: "viewCareers", label: "View Career Applications & Resumes" },
+    { key: "manageCareers", label: "Manage Career Opportunities" },
+    { key: "updateCareerApplications", label: "Update Application Status" },
+    { key: "deleteCareerApplications", label: "Delete Career Applications" }
+];
+    const checkboxes = {};
+
+    permissionOptions.forEach(option => {
+
+        const label = document.createElement("label");
+        label.style.display = "block";
+        label.style.margin = "10px 0";
+
+        const checkbox = document.createElement("input");
+
+        checkbox.type = "checkbox";
+        checkbox.checked = permissions[option.key] === true;
+
+        checkboxes[option.key] = checkbox;
+
+        label.append(checkbox, ` ${option.label}`);
+
+        permissionBox.appendChild(label);
+    });
+
+    const saveButton = document.createElement("button");
+
+    saveButton.textContent = "Save Permissions";
+    saveButton.style.padding = "10px 15px";
+    saveButton.style.cursor = "pointer";
+
+    saveButton.addEventListener("click", async () => {
+
+        try {
+
+            const response = await fetch(
+                `http://localhost:5000/api/admin/manage/${admin._id}/permissions`,
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                body: JSON.stringify({
+    viewContacts: checkboxes.viewContacts.checked,
+    updateContacts: checkboxes.updateContacts.checked,
+    deleteContacts: checkboxes.deleteContacts.checked,
+    viewHackathon: checkboxes.viewHackathon.checked,
+
+    viewCareers: checkboxes.viewCareers.checked,
+    manageCareers: checkboxes.manageCareers.checked,
+    updateCareerApplications: checkboxes.updateCareerApplications.checked,
+    deleteCareerApplications: checkboxes.deleteCareerApplications.checked
+})
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message);
+            }
+
+            alert("Admin permissions updated successfully!");
+
+            loadAdminAccounts();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+
+    permissionBox.appendChild(saveButton);
+
+    card.appendChild(permissionBox);
+}
+
+            adminList.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Admin list error:", error);
+        adminList.textContent = error.message;
+    }
+}
+// INITIALIZE DASHBOARD
+async function initializeDashboard() {
+
+    const adminLoaded = await loadAdminDetails();
+
+    if (!adminLoaded) return;
+
+    const isSuperAdmin = adminRole === "superadmin";
+
+    // Dashboard Statistics
+    await loadDashboardStats();
+
+    // Contact Messages
+    if (isSuperAdmin || adminPermissions.viewContacts) {
+        loadContacts();
+    }
+
+   // Admin Management
+const adminManagementSection =
+    document.getElementById("adminManagementSection");
+
+if (isSuperAdmin && adminManagementSection) {
+
+    adminManagementSection.removeAttribute("hidden");
+
+    adminManagementSection.style.setProperty(
+        "display",
+        "block",
+        "important"
+    );
+
+    loadAdminAccounts();
+}
+
+   // Activity Logs
+const activityLogsSection =
+    document.getElementById("activityLogsSection");
+
+if (activityLogsSection) {
+    activityLogsSection.hidden = !isSuperAdmin;
+}
+
+if (isSuperAdmin && typeof loadActivityLogs === "function") {
+    loadActivityLogs();
+}
+    // Hackathon Management
+    const hackathonSection =
+        document.getElementById("hackathonManagementSection");
+
+    const canViewHackathon =
+        isSuperAdmin || adminPermissions.viewHackathon;
+
+    if (hackathonSection) {
+        hackathonSection.hidden = !canViewHackathon;
+    }
+
+    if (canViewHackathon) {
+        loadHackathonStats();
+        loadHackathonRegistrations();
+    }
+    // Careers Management
+
+const careersSection = document.getElementById(
+    "careersManagementSection"
+);
+
+const canViewCareers =
+    isSuperAdmin || adminPermissions.viewCareers;
+
+if (careersSection) {
+    careersSection.hidden = !canViewCareers;
+}
+
+if (
+    canViewCareers &&
+    typeof loadCareerApplications === "function"
+) {
+    loadCareerApplications();
+}
+// Load opportunities for admins with management permission
+const canManageCareers =
+    isSuperAdmin || adminPermissions.manageCareers;
+
+if (
+    canManageCareers &&
+    typeof loadCareerOpportunities === "function"
+) {
+    loadCareerOpportunities();
+}
+}
+// Create New Admin Account
+const createAdminForm = document.getElementById("createAdminForm");
+
+if (createAdminForm) {
+
+    createAdminForm.addEventListener("submit", async (event) => {
+
+        event.preventDefault();
+
+        const username =
+            document.getElementById("newAdminUsername").value.trim();
+
+        const password =
+            document.getElementById("newAdminPassword").value;
+
+        const message =
+            document.getElementById("adminManagementMessage");
+
+        message.textContent = "Creating Admin account...";
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:5000/api/admin/create",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+                    body: JSON.stringify({
+                        username,
+                        password
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to create Admin.");
+            }
+
+            message.textContent = data.message;
+
+            createAdminForm.reset();
+
+            // Refresh Admin Accounts List
+            loadAdminAccounts();
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            console.error("Create Admin Error:", error);
+
+        }
+
+    });
+
+}
 // Fetch Contact Messages
 async function loadContacts() {
     // Start Refresh Animation
@@ -196,34 +645,70 @@ const isRead = contact.isRead === true;
 
 status.textContent = isRead ? "Status: Read" : "Status: Unread";
 status.style.color = isRead ? "#22c55e" : "#f59e0b";
-// Toggle Read/Unread status button
-const statusButton = document.createElement("button");
+// Prepare contact card elements
+const cardElements = [
+    name,
+    email,
+    subject,
+    message,
+    date,
+    status
+];
 
-statusButton.textContent = isRead ? "Mark as Unread" : "Mark as Read";
-statusButton.className = "status-button";
+// Check permissions
+const canUpdate =
+    adminRole === "superadmin" ||
+    adminPermissions.updateContacts;
 
-statusButton.addEventListener("click", () => {
-    const currentIsRead = status.textContent === "Status: Read";
+const canDelete =
+    adminRole === "superadmin" ||
+    adminPermissions.deleteContacts;
 
-    updateContactStatus(
-        contact._id,
-        !currentIsRead,
-        status,
-        statusButton
-    );
-});
-            const deleteButton = document.createElement("button");
-deleteButton.textContent = "Delete";
-deleteButton.className = "delete-button";
+// Show Read/Unread button only if permitted
+if (canUpdate) {
 
-deleteButton.addEventListener("click", () => {
-    deleteContact(contact._id, card);
-});
-card.append(name, email, subject, message, date, status, statusButton, deleteButton);
+    const statusButton = document.createElement("button");
 
-            contactsList.appendChild(card);
+    statusButton.textContent = isRead
+        ? "Mark as Unread"
+        : "Mark as Read";
 
-        });
+    statusButton.className = "status-button";
+
+    statusButton.addEventListener("click", () => {
+        const currentIsRead =
+            status.textContent === "Status: Read";
+
+        updateContactStatus(
+            contact._id,
+            !currentIsRead,
+            status,
+            statusButton
+        );
+    });
+
+    cardElements.push(statusButton);
+}
+
+// Show Delete button only if permitted
+if (canDelete) {
+
+    const deleteButton = document.createElement("button");
+
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "delete-button";
+
+    deleteButton.addEventListener("click", () => {
+        deleteContact(contact._id, card);
+    });
+
+    cardElements.push(deleteButton);
+}
+
+// Add elements to contact card
+card.append(...cardElements);
+     contactsList.appendChild(card);
+  });
         // Apply search, filter and pagination
 currentPage = 1;
 filterMessages();
@@ -343,46 +828,814 @@ filterMessages();
     }
 }
 // Logout Function
-document.getElementById("logoutButton").addEventListener("click", function () {
+document.getElementById("logoutButton").addEventListener("click", async function () {
+
+    try {
+
+        await fetch("http://localhost:5000/api/admin/logout", {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${token}`
+            }
+        });
+
+    } catch (error) {
+        console.error("Logout tracking error:", error);
+    }
 
     sessionStorage.removeItem("adminToken");
 
     window.location.href = "admin.html";
 
 });
-// Export Contact Messages to CSV
-function exportContactsCSV() {
 
-    if (allContacts.length === 0) {
-        alert("No contact messages available to export.");
+// Load Admin Activity Logs
+async function loadActivityLogs() {
+    const activityLogsList =
+        document.getElementById("activityLogsList");
+
+    const activityLogsMessage =
+        document.getElementById("activityLogsMessage");
+
+    try {
+        activityLogsMessage.textContent = "Loading activity logs...";
+
+        const response = await fetch(
+            "http://localhost:5000/api/admin/activity-logs",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load activity logs.");
+        }
+
+        activityLogsList.innerHTML = "";
+
+        if (data.logs.length === 0) {
+            activityLogsMessage.textContent = "No activity recorded yet.";
+            return;
+        }
+
+        data.logs.forEach(log => {
+            const card = document.createElement("div");
+            card.className = "activity-log-card";
+
+         const admin = document.createElement("h3");
+admin.textContent = `Admin: ${log.adminUsername}`;
+
+const role = document.createElement("span");
+role.className = "activity-role-badge";
+
+role.textContent =
+    log.adminRole === "superadmin"
+        ? "SUPER ADMIN"
+        : "ADMIN";
+
+          const action = document.createElement("p");
+
+action.className = "activity-action";
+
+
+// Assign color based on activity type
+switch (log.action) {
+    case "ADMIN_CREATED":
+        action.classList.add("activity-created");
+        break;
+
+    case "ADMIN_ACTIVATED":
+        action.classList.add("activity-activated");
+        break;
+
+    case "ADMIN_DEACTIVATED":
+        action.classList.add("activity-deactivated");
+        break;
+
+    case "PERMISSIONS_UPDATED":
+        action.classList.add("activity-permissions");
+        break;
+
+    case "CONTACT_UPDATED":
+        action.classList.add("activity-updated");
+        break;
+
+    case "CONTACT_DELETED":
+        action.classList.add("activity-deleted");
+        break;
+}
+
+action.textContent = `Action: ${log.action}`;
+            const description = document.createElement("p");
+            description.textContent = log.description;
+
+            const date = document.createElement("p");
+            date.textContent = `Date: ${new Date(log.createdAt).toLocaleString()}`;
+
+          card.append(admin, role, action, description, date);
+
+            activityLogsList.appendChild(card);
+        });
+
+        activityLogsMessage.textContent =
+            `Showing ${data.count} recent activities.`;
+
+    } catch (error) {
+        activityLogsMessage.textContent = error.message;
+    }
+}
+// Load Archived Activity Logs
+async function loadArchivedActivityLogs() {
+
+    const archivedLogsList =
+        document.getElementById("archivedLogsList");
+
+    const archivedLogsMessage =
+        document.getElementById("archivedLogsMessage");
+
+    try {
+        archivedLogsMessage.textContent = "Loading archived logs...";
+
+        const response = await fetch(
+            "http://localhost:5000/api/admin/archived-activity-logs",
+            {
+                method: "GET",
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load archived logs.");
+        }
+
+        archivedLogsList.innerHTML = "";
+
+        if (data.logs.length === 0) {
+            archivedLogsMessage.textContent = "No archived logs found.";
+            return;
+        }
+
+        data.logs.forEach(log => {
+
+            const card = document.createElement("div");
+            card.className = "activity-log-card";
+
+            const admin = document.createElement("h3");
+            admin.textContent = `Admin: ${log.adminUsername}`;
+
+            const action = document.createElement("p");
+            action.textContent = `Action: ${log.action}`;
+
+            const description = document.createElement("p");
+            description.textContent = log.description;
+
+            const date = document.createElement("p");
+            date.textContent =
+                `Date: ${new Date(log.createdAt).toLocaleString()}`;
+
+            const restoreButton = document.createElement("button");
+            restoreButton.textContent = "↩ Restore";
+           restoreButton.className = "logs-action-btn restore-one-btn";
+
+            restoreButton.addEventListener("click", async () => {
+
+                try {
+                    const restoreResponse = await fetch(
+                        `http://localhost:5000/api/admin/archived-activity-logs/${log._id}/restore`,
+                        {
+                            method: "PATCH",
+                            headers: {
+                                "Authorization": `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                    const restoreData = await restoreResponse.json();
+
+                    if (!restoreResponse.ok) {
+                        throw new Error(
+                            restoreData.message || "Unable to restore log."
+                        );
+                    }
+
+                    alert("Activity log restored successfully.");
+
+                    loadArchivedActivityLogs();
+
+                } catch (error) {
+                    alert(error.message);
+                }
+
+            });
+
+            card.append(admin, action, description, date, restoreButton);
+
+            archivedLogsList.appendChild(card);
+
+        });
+
+        archivedLogsMessage.textContent =
+            `Showing ${data.count} archived activities.`;
+
+    } catch (error) {
+        archivedLogsMessage.textContent = error.message;
+    }
+}
+// Open Archived Activity Logs
+document.getElementById("viewArchivedLogs")
+    ?.addEventListener("click", () => {
+
+        document.getElementById("activityLogsSection").hidden = true;
+
+        document.getElementById("archivedLogsSection").hidden = false;
+
+        loadArchivedActivityLogs();
+    });
+
+
+// Back to Active Activity Logs
+document.getElementById("backToActivityLogs")
+    ?.addEventListener("click", () => {
+
+        document.getElementById("archivedLogsSection").hidden = true;
+
+        document.getElementById("activityLogsSection").hidden = false;
+
+        loadActivityLogs();
+    });
+    // Restore All Archived Activity Logs
+document.getElementById("restoreAllArchivedLogs")
+    ?.addEventListener("click", async function () {
+
+        const confirmRestore = confirm(
+            "Are you sure you want to restore all archived activity logs?"
+        );
+
+        if (!confirmRestore) {
+            return;
+        }
+
+        try {
+            const response = await fetch(
+                "http://localhost:5000/api/admin/archived-activity-logs/restore-all",
+                {
+                    method: "PATCH",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to restore logs.");
+            }
+
+            alert(`${data.restoredCount} activity logs restored successfully.`);
+
+            await loadArchivedActivityLogs();
+
+        } catch (error) {
+            alert(error.message);
+        }
+    });
+// Clear Admin Activity Logs
+document.getElementById("clearActivityLogs")
+    .addEventListener("click", async function () {
+
+        const confirmClear = confirm(
+          "Are you sure you want to archive all activity logs? You can restore them later."
+        );
+
+        if (!confirmClear) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                "http://localhost:5000/api/admin/activity-logs",
+                {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(data.message || "Unable to clear activity logs.");
+            }
+
+           alert(`${data.archivedCount} activity logs archived successfully.`);
+
+            await loadActivityLogs();
+
+        } catch (error) {
+
+            alert(error.message);
+
+        }
+
+    });
+// Refresh Activity Logs
+document.getElementById("refreshActivityLogs")
+    ?.addEventListener("click", () => {
+        loadActivityLogs();
+    });
+
+    // LOAD HACKATHON STATISTICS
+async function loadHackathonStats() {
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/hackathon/admin/stats",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load statistics.");
+        }
+
+        document.getElementById("totalHackathonRegistrations").textContent =
+            data.stats.total;
+
+        document.getElementById("totalSoloParticipants").textContent =
+            data.stats.solo;
+
+        document.getElementById("totalTeamRegistrations").textContent =
+            data.stats.team;
+
+        document.getElementById("totalFinalists").textContent =
+            data.stats.finalists;
+
+    } catch (error) {
+
+        console.error("Hackathon Stats Error:", error);
+
+        const message = document.getElementById("hackathonMessage");
+
+        if (message) {
+            message.textContent = error.message;
+        }
+    }
+}
+// HACKATHON REGISTRATION DATA
+let hackathonRegistrations = [];
+// =====================================
+// G7MASS CAREER APPLICATIONS
+// =====================================
+
+let careerApplications = [];
+let careerOpportunities = [];
+// =====================================
+// LOAD CAREER APPLICATIONS
+// =====================================
+
+async function loadCareerApplications() {
+
+    const applicationsList = document.getElementById(
+        "careerApplicationsList"
+    );
+
+    const message = document.getElementById(
+        "careersMessage"
+    );
+
+    if (!applicationsList || !message) return;
+
+    message.textContent = "Loading career applications...";
+    applicationsList.replaceChildren();
+
+    try {
+
+        const search = document.getElementById(
+            "searchCareerApplications"
+        )?.value.trim() || "";
+
+        const type = document.getElementById(
+            "careerTypeFilter"
+        )?.value || "";
+
+        const status = document.getElementById(
+            "careerStatusFilter"
+        )?.value || "";
+
+        const params = new URLSearchParams({
+            limit: "50",
+            search,
+            type,
+            status
+        });
+
+        const response = await fetch(
+            `http://localhost:5000/api/careers/admin/applications?${params}`,
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            sessionStorage.removeItem("adminToken");
+            window.location.href = "admin.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to load applications."
+            );
+        }
+
+        careerApplications = data.applications || [];
+
+        // Update statistics
+        const totalElement = document.getElementById(
+            "totalCareerApplications"
+        );
+
+        const studentElement = document.getElementById(
+            "totalStudentApplications"
+        );
+
+        const internshipElement = document.getElementById(
+            "totalInternshipApplications"
+        );
+
+        const jobElement = document.getElementById(
+            "totalJobApplications"
+        );
+
+        if (totalElement) {
+            totalElement.textContent = data.pagination.total;
+        }
+
+        if (studentElement) {
+            studentElement.textContent =
+                careerApplications.filter(a =>
+                    a.applicationType === "Student"
+                ).length;
+        }
+
+        if (internshipElement) {
+            internshipElement.textContent =
+                careerApplications.filter(a =>
+                    a.applicationType === "Internship"
+                ).length;
+        }
+
+        if (jobElement) {
+            jobElement.textContent =
+                careerApplications.filter(a =>
+                    a.applicationType === "Career"
+                ).length;
+        }
+
+        if (careerApplications.length === 0) {
+            message.textContent = "No career applications found.";
+            return;
+        }
+
+        message.textContent =
+            `${data.pagination.total} applications found.`;
+
+        // Render application cards
+        careerApplications.forEach(application => {
+
+            const card = document.createElement("div");
+            card.className = "hackathon-registration-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = application.fullName;
+
+            const details = document.createElement("div");
+
+            const fields = [
+                `Category: ${application.applicationType}`,
+                `Opportunity: ${application.opportunity}`,
+                `Email: ${application.email}`,
+                `Phone: ${application.phone || "N/A"}`,
+                `College: ${application.college || "N/A"}`,
+                `Course: ${application.course || "N/A"}`,
+                `Qualification: ${application.qualification || "N/A"}`,
+                `Year: ${application.currentYear || "N/A"}`,
+                `Experience: ${application.experience || "N/A"}`,
+                `Skills: ${(application.skills || []).join(", ") || "N/A"}`,
+                `LinkedIn: ${application.linkedin || "N/A"}`,
+                `GitHub: ${application.github || "N/A"}`,
+                `Portfolio: ${application.portfolio || "N/A"}`,
+                `Current Status: ${application.status}`,
+                `Application ID: ${application._id}`,
+                `Applied: ${new Date(application.createdAt).toLocaleString()}`
+            ];
+
+            fields.forEach(field => {
+
+                const paragraph = document.createElement("p");
+                paragraph.textContent = field;
+
+                details.appendChild(paragraph);
+
+            });
+
+            card.append(heading, details);
+
+            // Update application status
+            if (adminPermissions.updateCareerApplications ||
+                adminRole === "superadmin") {
+
+                const statusSelect = document.createElement("select");
+
+                [
+                    "Pending",
+                    "Reviewing",
+                    "Shortlisted",
+                    "Selected",
+                    "Rejected"
+                ].forEach(value => {
+
+                    const option = document.createElement("option");
+
+                    option.value = value;
+                    option.textContent = value;
+                    option.selected = application.status === value;
+
+                    statusSelect.appendChild(option);
+
+                });
+
+                const updateButton = document.createElement("button");
+
+                updateButton.textContent = "Update Status";
+
+                updateButton.addEventListener("click", async () => {
+
+                    try {
+
+                        const updateResponse = await fetch(
+                            `http://localhost:5000/api/careers/admin/applications/${application._id}/status`,
+                            {
+                                method: "PATCH",
+                                headers: {
+                                    "Content-Type": "application/json",
+                                    "Authorization": `Bearer ${token}`
+                                },
+                                body: JSON.stringify({
+                                    status: statusSelect.value
+                                })
+                            }
+                        );
+
+                        const result = await updateResponse.json();
+
+                        if (!updateResponse.ok) {
+                            throw new Error(result.message);
+                        }
+
+                        alert("Application status updated successfully.");
+
+                        loadCareerApplications();
+
+                    } catch (error) {
+
+                        alert(error.message);
+
+                    }
+
+                });
+
+                card.append(statusSelect, updateButton);
+            }
+
+            // Download Resume
+            if (application.resume?.filename &&
+                (adminPermissions.viewCareers ||
+                 adminRole === "superadmin")) {
+
+                const resumeButton = document.createElement("button");
+
+                resumeButton.textContent = "Download Resume";
+
+                resumeButton.addEventListener("click", async () => {
+
+                    try {
+
+                        const resumeResponse = await fetch(
+                            `http://localhost:5000/api/careers/admin/applications/${application._id}/resume`,
+                            {
+                                headers: {
+                                    "Authorization": `Bearer ${token}`
+                                }
+                            }
+                        );
+
+                        if (!resumeResponse.ok) {
+                            const result = await resumeResponse.json();
+                            throw new Error(result.message);
+                        }
+
+                        const blob = await resumeResponse.blob();
+
+                        const url = URL.createObjectURL(blob);
+
+                        const link = document.createElement("a");
+
+                        link.href = url;
+                        link.download = "G7MASS_Resume.pdf";
+
+                        document.body.appendChild(link);
+                        link.click();
+                        link.remove();
+
+                        URL.revokeObjectURL(url);
+
+                    } catch (error) {
+
+                        alert(error.message);
+
+                    }
+
+                });
+
+                card.appendChild(resumeButton);
+            }
+
+            // Delete Application
+            if (adminPermissions.deleteCareerApplications ||
+                adminRole === "superadmin") {
+
+                const deleteButton = document.createElement("button");
+
+                deleteButton.textContent = "Delete Application";
+
+                deleteButton.addEventListener("click", async () => {
+
+                    if (!confirm("Are you sure you want to delete this application?")) {
+                        return;
+                    }
+
+                    try {
+
+                        const deleteResponse = await fetch(
+                            `http://localhost:5000/api/careers/admin/applications/${application._id}`,
+                            {
+                                method: "DELETE",
+                                headers: {
+                                    "Authorization": `Bearer ${token}`
+                                }
+                            }
+                        );
+
+                        const result = await deleteResponse.json();
+
+                        if (!deleteResponse.ok) {
+                            throw new Error(result.message);
+                        }
+
+                        alert("Application deleted successfully.");
+
+                        loadCareerApplications();
+
+                    } catch (error) {
+
+                        alert(error.message);
+
+                    }
+
+                });
+
+                card.appendChild(deleteButton);
+            }
+
+            applicationsList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Career Applications Error:", error);
+
+        message.textContent = error.message;
+
+    }
+}
+// =====================================
+// CAREER APPLICATIONS EVENT LISTENERS
+// =====================================
+
+let careerSearchTimer;
+
+const careerSearchInput = document.getElementById(
+    "searchCareerApplications"
+);
+
+if (careerSearchInput) {
+    careerSearchInput.addEventListener("input", () => {
+        clearTimeout(careerSearchTimer);
+
+        careerSearchTimer = setTimeout(() => {
+            loadCareerApplications();
+        }, 500);
+    });
+}
+
+document.getElementById("careerTypeFilter")
+    ?.addEventListener("change", loadCareerApplications);
+
+document.getElementById("careerStatusFilter")
+    ?.addEventListener("change", loadCareerApplications);
+
+document.getElementById("refreshCareerApplications")
+    ?.addEventListener("click", loadCareerApplications);
+
+    // =====================================
+// G7MASS CAREER APPLICATIONS CSV EXPORT
+// =====================================
+
+function exportCareersCSV() {
+
+    if (!careerApplications.length) {
+        alert("No career applications available to export.");
         return;
     }
 
     const headers = [
-        "Name",
+        "Full Name",
+        "Application Type",
+        "Opportunity",
         "Email",
-        "Subject",
-        "Message",
+        "Phone",
+        "College",
+        "Course",
+        "Qualification",
+        "Current Year",
+        "Experience",
+        "Skills",
+        "LinkedIn",
+        "GitHub",
+        "Portfolio",
         "Status",
-        "Date"
+        "Application ID",
+        "Applied Date"
     ];
 
-    const rows = allContacts.map(contact => [
-        contact.name,
-        contact.email,
-        contact.subject,
-        contact.message,
-        contact.isRead ? "Read" : "Unread",
-        new Date(contact.createdAt).toLocaleString()
+    const escapeCSV = (value) => {
+        let text = String(value ?? "");
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return `"${text.replace(/"/g, '""')}"`;
+    };
+
+    const rows = careerApplications.map(application => [
+        application.fullName,
+        application.applicationType,
+        application.opportunity,
+        application.email,
+        application.phone,
+        application.college,
+        application.course,
+        application.qualification,
+        application.currentYear,
+        application.experience,
+        (application.skills || []).join(", "),
+        application.linkedin,
+        application.github,
+        application.portfolio,
+        application.status,
+        application._id,
+        new Date(application.createdAt).toLocaleString()
     ]);
 
-    const csvContent = [headers, ...rows]
-        .map(row =>
-            row.map(value =>
-                `"${String(value ?? "").replace(/"/g, '""')}"`
-            ).join(",")
-        )
-        .join("\n");
+    const csvContent = [
+        headers.map(escapeCSV).join(","),
+        ...rows.map(row => row.map(escapeCSV).join(","))
+    ].join("\n");
 
     const blob = new Blob(
         ["\uFEFF" + csvContent],
@@ -393,23 +1646,880 @@ function exportContactsCSV() {
 
     const link = document.createElement("a");
     link.href = url;
-    link.download = "G7MASS_Contact_Messages.csv";
+    link.download = "G7MASS_Career_Applications.csv";
 
+    document.body.appendChild(link);
     link.click();
+    link.remove();
 
     URL.revokeObjectURL(url);
 }
-// Load contacts
-if (token) {
-    loadContacts();
+// =====================================
+// G7MASS CAREER APPLICATIONS EXCEL EXPORT
+// =====================================
+
+function exportCareersExcel() {
+
+    if (!careerApplications.length) {
+        alert("No career applications available to export.");
+        return;
+    }
+
+    if (typeof XLSX === "undefined") {
+        alert("Excel library is not loaded.");
+        return;
+    }
+
+    const excelData = careerApplications.map(application => ({
+        "Full Name": application.fullName,
+        "Application Type": application.applicationType,
+        "Opportunity": application.opportunity,
+        "Email": application.email,
+        "Phone": application.phone,
+        "College": application.college,
+        "Course": application.course,
+        "Qualification": application.qualification,
+        "Current Year": application.currentYear,
+        "Experience": application.experience,
+        "Skills": (application.skills || []).join(", "),
+        "LinkedIn": application.linkedin,
+        "GitHub": application.github,
+        "Portfolio": application.portfolio,
+        "Status": application.status,
+        "Application ID": application._id,
+        "Applied Date": new Date(application.createdAt).toLocaleString()
+    }));
+
+    const worksheet = XLSX.utils.json_to_sheet(excelData);
+
+    const workbook = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        worksheet,
+        "Career Applications"
+    );
+
+    XLSX.writeFile(
+        workbook,
+        "G7MASS_Career_Applications.xlsx"
+    );
 }
+
+// Connect Excel Export Button
+document.getElementById("exportCareersExcel")
+    ?.addEventListener("click", exportCareersExcel);
+// Connect CSV Export Button
+document.getElementById("exportCareersCSV")
+    ?.addEventListener("click", exportCareersCSV);
+    // LOAD CAREER OPPORTUNITIES
+// =====================================
+
+async function loadCareerOpportunities() {
+
+    const list = document.getElementById(
+        "careerOpportunitiesList"
+    );
+
+    if (!list) return;
+
+    list.textContent = "Loading opportunities...";
+
+    try {
+
+        const search = document.getElementById(
+            "searchCareerOpportunities"
+        )?.value.trim() || "";
+
+        const type = document.getElementById(
+            "careerOpportunityTypeFilter"
+        )?.value || "";
+
+        const status = document.getElementById(
+            "careerOpportunityStatusFilter"
+        )?.value || "";
+
+        const params = new URLSearchParams({
+            search,
+            type,
+            status
+        });
+
+        const response = await fetch(
+            `http://localhost:5000/api/careers/admin/opportunities?${params}`,
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            sessionStorage.removeItem("adminToken");
+            window.location.href = "admin.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to load opportunities."
+            );
+        }
+
+        careerOpportunities = data.opportunities || [];
+
+        list.replaceChildren();
+
+        if (careerOpportunities.length === 0) {
+            list.textContent = "No opportunities found.";
+            return;
+        }
+
+        careerOpportunities.forEach(opportunity => {
+
+            const card = document.createElement("div");
+            card.className = "career-opportunity-card";
+
+            const title = document.createElement("h3");
+            title.textContent = opportunity.title;
+
+            const category = document.createElement("p");
+            category.textContent =
+                "Category: " + opportunity.applicationType;
+
+            const opportunityStatus = document.createElement("p");
+            opportunityStatus.textContent =
+                "Status: " + opportunity.status;
+
+            const description = document.createElement("p");
+            description.textContent = opportunity.description;
+
+            const location = document.createElement("p");
+            location.textContent =
+                "Location: " + opportunity.location +
+                " | " + opportunity.workMode;
+
+            const duration = document.createElement("p");
+            duration.textContent =
+                "Duration: " + (opportunity.duration || "Not specified");
+
+            const deadline = document.createElement("p");
+            deadline.textContent = opportunity.deadline
+                ? "Deadline: " + new Date(
+                    opportunity.deadline
+                ).toLocaleDateString("en-IN")
+                : "No deadline";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.textContent = "Edit";
+            editButton.dataset.id = opportunity._id;
+            editButton.className = "edit-opportunity-btn";
+            const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete";
+           deleteButton.dataset.id = opportunity._id;
+          deleteButton.className = "delete-opportunity-btn";
+
+            card.append(
+                title,
+                category,
+                opportunityStatus,
+                description,
+                location,
+                duration,
+                deadline,
+                editButton,
+                deleteButton
+            );
+
+            list.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Career Opportunities Error:", error);
+
+        list.textContent = error.message ||
+            "Unable to load opportunities.";
+
+    }
+}
+// CREATE / UPDATE CAREER OPPORTUNITY
+// =====================================
+
+const careerOpportunityForm = document.getElementById(
+    "careerOpportunityForm"
+);
+
+if (careerOpportunityForm) {
+
+    careerOpportunityForm.addEventListener("submit", async function (e) {
+
+        e.preventDefault();
+
+        const message = document.getElementById(
+            "opportunityFormMessage"
+        );
+
+        const saveButton = document.getElementById(
+            "saveOpportunityBtn"
+        );
+
+        const editId = document.getElementById(
+            "opportunityEditId"
+        ).value;
+
+        const opportunityData = {
+            applicationType: document.getElementById(
+                "opportunityType"
+            ).value,
+
+            title: document.getElementById(
+                "opportunityTitle"
+            ).value.trim(),
+
+            description: document.getElementById(
+                "opportunityDescription"
+            ).value.trim(),
+
+            workMode: document.getElementById(
+                "opportunityWorkMode"
+            ).value,
+
+            location: document.getElementById(
+                "opportunityLocation"
+            ).value.trim() || "Remote",
+
+            duration: document.getElementById(
+                "opportunityDuration"
+            ).value.trim(),
+
+            deadline: document.getElementById(
+                "opportunityDeadline"
+            ).value || null,
+
+            status: document.getElementById(
+                "opportunityStatus"
+            ).value,
+
+            eligibility: document.getElementById(
+                "opportunityEligibility"
+            ).value.trim(),
+
+            requirements: document.getElementById(
+                "opportunityRequirements"
+            ).value
+                .split("\n")
+                .map(item => item.trim())
+                .filter(Boolean)
+        };
+
+        try {
+
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+            message.textContent = "";
+
+            const response = await fetch(
+                editId
+                    ? `http://localhost:5000/api/careers/admin/opportunities/${editId}`
+                    : "http://localhost:5000/api/careers/admin/opportunities",
+                {
+                    method: editId ? "PATCH" : "POST",
+
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${token}`
+                    },
+
+                    body: JSON.stringify(opportunityData)
+                }
+            );
+
+            const data = await response.json();
+
+            if (response.status === 401) {
+                sessionStorage.removeItem("adminToken");
+                window.location.href = "admin.html";
+                return;
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to save opportunity."
+                );
+            }
+
+            message.textContent = data.message;
+            message.style.color = "#22c55e";
+
+            careerOpportunityForm.reset();
+
+            document.getElementById(
+                "opportunityEditId"
+            ).value = "";
+
+            document.getElementById(
+                "saveOpportunityBtn"
+            ).textContent = "Create Opportunity";
+
+            document.getElementById(
+                "cancelOpportunityEdit"
+            ).hidden = true;
+
+            await loadCareerOpportunities();
+
+        } catch (error) {
+
+            message.textContent = error.message;
+            message.style.color = "#ef4444";
+
+        } finally {
+
+            saveButton.disabled = false;
+
+            if (!document.getElementById("opportunityEditId").value) {
+                saveButton.textContent = "Create Opportunity";
+            }
+
+        }
+
+    });
+
+}
+// EDIT CAREER OPPORTUNITY
+// =====================================
+
+const careerOpportunitiesList = document.getElementById(
+    "careerOpportunitiesList"
+);
+
+if (careerOpportunitiesList) {
+
+    careerOpportunitiesList.addEventListener("click", function (e) {
+
+        const editButton = e.target.closest(
+            ".edit-opportunity-btn"
+        );
+
+        if (!editButton) return;
+
+        const opportunity = careerOpportunities.find(
+            item => item._id === editButton.dataset.id
+        );
+
+        if (!opportunity) return;
+
+        document.getElementById("opportunityEditId").value =
+            opportunity._id;
+
+        document.getElementById("opportunityType").value =
+            opportunity.applicationType;
+
+        document.getElementById("opportunityTitle").value =
+            opportunity.title;
+
+        document.getElementById("opportunityDescription").value =
+            opportunity.description;
+
+        document.getElementById("opportunityWorkMode").value =
+            opportunity.workMode;
+
+        document.getElementById("opportunityLocation").value =
+            opportunity.location || "";
+
+        document.getElementById("opportunityDuration").value =
+            opportunity.duration || "";
+
+        document.getElementById("opportunityDeadline").value =
+            opportunity.deadline
+                ? new Date(opportunity.deadline)
+                    .toISOString().split("T")[0]
+                : "";
+
+        document.getElementById("opportunityStatus").value =
+            opportunity.status;
+
+        document.getElementById("opportunityEligibility").value =
+            opportunity.eligibility || "";
+
+        document.getElementById("opportunityRequirements").value =
+            (opportunity.requirements || []).join("\n");
+
+        document.getElementById("saveOpportunityBtn").textContent =
+            "Update Opportunity";
+
+        document.getElementById("cancelOpportunityEdit").hidden =
+            false;
+
+        document.getElementById("opportunityFormMessage").textContent =
+            "Editing: " + opportunity.title;
+
+        document.getElementById("careerOpportunityForm")
+            .scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+    });
+
+}
+// =====================================
+// DELETE CAREER OPPORTUNITY
+// =====================================
+
+if (careerOpportunitiesList) {
+
+    careerOpportunitiesList.addEventListener("click", async function (e) {
+
+        const deleteButton = e.target.closest(
+            ".delete-opportunity-btn"
+        );
+
+        if (!deleteButton) return;
+
+        const opportunityId = deleteButton.dataset.id;
+
+        const opportunity = careerOpportunities.find(
+            item => item._id === opportunityId
+        );
+
+        if (!opportunity) return;
+
+        const confirmed = confirm(
+            `Are you sure you want to delete "${opportunity.title}"?`
+        );
+
+        if (!confirmed) return;
+
+        try {
+
+            deleteButton.disabled = true;
+            deleteButton.textContent = "Deleting...";
+
+            const response = await fetch(
+                `http://localhost:5000/api/careers/admin/opportunities/${opportunityId}`,
+                {
+                    method: "DELETE",
+                    headers: {
+                        "Authorization": `Bearer ${token}`
+                    }
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    data.message || "Unable to delete opportunity."
+                );
+            }
+
+            alert(data.message);
+
+            await loadCareerOpportunities();
+
+        } catch (error) {
+
+            alert(error.message);
+
+            deleteButton.disabled = false;
+            deleteButton.textContent = "Delete";
+
+        }
+
+    });
+
+}
+// CANCEL CAREER OPPORTUNITY EDIT
+// =====================================
+
+const cancelOpportunityEdit = document.getElementById(
+    "cancelOpportunityEdit"
+);
+
+if (cancelOpportunityEdit) {
+
+    cancelOpportunityEdit.addEventListener("click", function () {
+
+        document.getElementById(
+            "careerOpportunityForm"
+        ).reset();
+
+        document.getElementById(
+            "opportunityEditId"
+        ).value = "";
+
+        document.getElementById(
+            "saveOpportunityBtn"
+        ).textContent = "Create Opportunity";
+
+        cancelOpportunityEdit.hidden = true;
+
+        document.getElementById(
+            "opportunityFormMessage"
+        ).textContent = "";
+
+    });
+
+}
+// CAREER OPPORTUNITY SEARCH & FILTERS
+// =====================================
+
+let opportunitySearchTimer;
+
+const opportunitySearchInput = document.getElementById(
+    "searchCareerOpportunities"
+);
+
+if (opportunitySearchInput) {
+    opportunitySearchInput.addEventListener("input", function () {
+        clearTimeout(opportunitySearchTimer);
+
+        opportunitySearchTimer = setTimeout(() => {
+            loadCareerOpportunities();
+        }, 500);
+    });
+}
+
+document.getElementById(
+    "careerOpportunityTypeFilter"
+)?.addEventListener("change", loadCareerOpportunities);
+
+document.getElementById(
+    "careerOpportunityStatusFilter"
+)?.addEventListener("change", loadCareerOpportunities);
+// LOAD HACKATHON REGISTRATIONS
+async function loadHackathonRegistrations() {
+
+    const registrationsList =
+        document.getElementById("hackathonRegistrationsList");
+
+    const message =
+        document.getElementById("hackathonMessage");
+
+    if (!registrationsList || !message) return;
+
+    message.textContent = "Loading registrations...";
+    registrationsList.replaceChildren();
+
+    try {
+
+        const response = await fetch(
+            "http://localhost:5000/api/hackathon/admin/registrations",
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Unable to load registrations."
+            );
+        }
+
+        const registrations = data.registrations || [];
+        hackathonRegistrations = registrations;
+        if (registrations.length === 0) {
+            message.textContent = "No hackathon registrations found.";
+            return;
+        }
+
+        message.textContent =
+            `Total ${registrations.length} registrations found.`;
+
+        registrations.forEach(registration => {
+
+            const card = document.createElement("div");
+            card.className = "hackathon-registration-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = registration.fullName;
+
+            const details = document.createElement("div");
+
+            const fields = [
+                `Email: ${registration.email}`,
+                `Phone: ${registration.phone}`,
+                `College: ${registration.college}`,
+                `Academic Year: ${registration.academicYear}`,
+                `Participation: ${registration.participationType}`,
+                `Team Name: ${registration.teamName || "N/A"}`,
+                `Track: ${registration.track}`,
+                `Status: ${registration.status}`,
+                `Registration ID: ${registration._id}`
+            ];
+
+            fields.forEach(field => {
+                const paragraph = document.createElement("p");
+                paragraph.textContent = field;
+                details.appendChild(paragraph);
+            });
+
+            card.append(heading, details);
+            registrationsList.appendChild(card);
+
+        });
+
+    } catch (error) {
+
+        console.error("Hackathon Registrations Error:", error);
+        message.textContent = error.message;
+
+    }
+}
+
+// PROFESSIONAL HACKATHON CSV EXPORT
+function exportHackathonCSV() {
+
+    if (!hackathonRegistrations.length) {
+        alert("No hackathon registrations available to export.");
+        return;
+    }
+
+    const headers = [
+        "Full Name",
+        "Email",
+        "Phone",
+        "College",
+        "Academic Year",
+        "Participation Type",
+        "Team Name",
+        "Team Members",
+        "Hackathon Track",
+        "Project Idea",
+        "Registration Status",
+        "Registration ID"
+    ];
+
+    const escapeCSV = (value) => {
+        let text = String(value ?? "");
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return `"${text.replace(/"/g, '""')}"`;
+    };
+
+    const rows = hackathonRegistrations.map(registration => [
+        registration.fullName,
+        registration.email,
+        registration.phone,
+        registration.college,
+        registration.academicYear,
+        registration.participationType,
+        registration.teamName || "N/A",
+        Array.isArray(registration.teamMembers)
+            ? registration.teamMembers.join("; ")
+            : registration.teamMembers || "N/A",
+        registration.track,
+        registration.projectIdea,
+        registration.status,
+        registration._id
+    ]);
+
+    const csvContent = [
+        headers.map(escapeCSV).join(","),
+        ...rows.map(row => row.map(escapeCSV).join(","))
+    ].join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    const date = new Date().toISOString().slice(0, 10);
+
+    link.href = url;
+    link.download = `G7MASS_Hackathon_Registrations_${date}.csv`;
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    URL.revokeObjectURL(url);
+
+    console.log("Hackathon CSV exported successfully.");
+}
+// EXCEL EXPORT
+function exportHackathonExcel() {
+
+    if (!hackathonRegistrations.length) {
+        alert("No hackathon registrations available to export.");
+        return;
+    }
+
+    if (typeof XLSX === "undefined") {
+        alert("Excel library not loaded. Please refresh the page.");
+        return;
+    }
+
+    const headers = [
+        "Full Name",
+        "Email",
+        "Phone",
+        "College",
+        "Academic Year",
+        "Participation Type",
+        "Team Name",
+        "Team Members",
+        "Hackathon Track",
+        "Project Idea",
+        "Registration Status",
+        "Registration ID"
+    ];
+
+    const rows = hackathonRegistrations.map(registration => [
+        registration.fullName || "",
+        registration.email || "",
+        registration.phone || "",
+        registration.college || "",
+        registration.academicYear || "",
+        registration.participationType || "",
+        registration.teamName || "N/A",
+
+        Array.isArray(registration.teamMembers)
+            ? registration.teamMembers.join(", ")
+            : registration.teamMembers || "N/A",
+
+        registration.track || "",
+        registration.projectIdea || "",
+        registration.status || "",
+        registration._id || ""
+    ]);
+
+    // Create worksheet
+    const worksheet = XLSX.utils.aoa_to_sheet([
+        headers,
+        ...rows
+    ]);
+
+    // Automatic column widths
+    worksheet["!cols"] = headers.map((header, index) => {
+        const maxLength = Math.max(
+            header.length,
+            ...rows.map(row =>
+                String(row[index] ?? "").length
+            )
+        );
+
+        return {
+            wch: Math.min(Math.max(maxLength + 3, 15), 45)
+        };
+    });
+
+    // Freeze header row
+    worksheet["!freeze"] = {
+        xSplit: 0,
+        ySplit: 1
+    };
+
+    // Enable filters
+    worksheet["!autofilter"] = {
+        ref: worksheet["!ref"]
+    };
+
+    // Style header
+    headers.forEach((header, index) => {
+
+        const cellAddress = XLSX.utils.encode_cell({
+            r: 0,
+            c: index
+        });
+
+        if (!worksheet[cellAddress]) return;
+
+        worksheet[cellAddress].s = {
+            font: {
+                bold: true,
+                color: { rgb: "FFFFFF" },
+                sz: 12
+            },
+            fill: {
+                fgColor: { rgb: "172554" }
+            },
+            alignment: {
+                horizontal: "center",
+                vertical: "center",
+                wrapText: true
+            }
+        };
+    });
+
+    // Create workbook
+    const workbook = XLSX.utils.book_new();
+
+    XLSX.utils.book_append_sheet(
+        workbook,
+        worksheet,
+        "Hackathon Registrations"
+    );
+
+    // Export date
+    const date = new Date().toISOString().slice(0, 10);
+
+    XLSX.writeFile(
+        workbook,
+        `G7MASS_Hackathon_Registrations_${date}.xlsx`
+    );
+
+    console.log("Hackathon Excel exported successfully.");
+}
+// HACKATHON REFRESH
+// HACKATHON REFRESH
+
+
+if (token) {
+    initializeDashboard();
+}
+
 // Refresh Messages Button Click
-refreshMessages.addEventListener("click", () => {
-    loadContacts();
-});
-// Export CSV Button Click
+if (refreshMessages) {
+    refreshMessages.addEventListener("click", () => {
+        loadContacts();
+    });
+}
+
+
+// CONTACT CSV EXPORT
 const exportCSV = document.getElementById("exportCSV");
 
-exportCSV.addEventListener("click", () => {
-    exportContactsCSV();
-});
+if (exportCSV) {
+    exportCSV.addEventListener("click", () => {
+        exportContactsCSV();
+    });
+}
+
+
+// HACKATHON CSV EXPORT
+const exportHackathonCSVButton =
+    document.getElementById("exportHackathonCSV");
+
+if (exportHackathonCSVButton) {
+    exportHackathonCSVButton.addEventListener("click", () => {
+        exportHackathonCSV();
+    });
+}
+
+
+// HACKATHON EXCEL EXPORT
+const exportHackathonExcelButton =
+    document.getElementById("exportHackathonExcel");
+
+if (exportHackathonExcelButton) {
+    exportHackathonExcelButton.addEventListener("click", () => {
+        exportHackathonExcel();
+    });
+}
