@@ -58,6 +58,33 @@ const userAuthRoutes = require("./routes/userAuth");
 
 const careersRoutes = require("./routes/Careers");
 // Gmail SMTP Configuration
+// RESEND EMAIL CONFIGURATION
+async function sendEmail({ to, subject, text }) {
+    const response = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+            "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+            from: "G7MASS <onboarding@resend.dev>",
+            to: [to],
+            subject,
+            text
+        })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+        throw new Error(data.message || "Resend email failed");
+    }
+
+    return data;
+}
+
+// Make email function available to routes
+app.locals.sendEmail = sendEmail;
 const transporter = nodemailer.createTransport({
     service: "gmail",
     auth: {
@@ -80,6 +107,7 @@ app.use(helmet());
 const allowedOrigins = [
     "http://127.0.0.1:5500",
     "http://localhost:5500",
+    "https://g7mass-frontend.onrender.com",
     process.env.FRONTEND_URL
 ].filter(Boolean);
 
@@ -199,12 +227,11 @@ if (existingOTP && existingOTP.updatedAt) {
         );
 
         // Send OTP email
-        await transporter.sendMail({
-            from: process.env.GMAIL_USER,
-            to: email,
-            subject: "G7MASS Email Verification",
-            text: `Your G7MASS verification code is ${otp}. It expires in 5 minutes. Do not share this code with anyone.`
-        });
+       await sendEmail({
+    to: email,
+    subject: "G7MASS Email Verification",
+    text: `Your G7MASS verification code is ${otp}. It expires in 5 minutes. Do not share this code with anyone.`
+});
 
         res.status(200).json({
             status: "success",
