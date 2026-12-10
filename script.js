@@ -65,7 +65,7 @@ contactForm.addEventListener("submit", async function (event) {
 
         // Send data to backend
         const response = await fetch(
-            "http://localhost:5000/api/contact",
+            "https://g7mass-backend.onrender.com/api/contact",
             {
                 method: "POST",
 
@@ -238,7 +238,7 @@ if (cookieBanner) {
 }
 
 // Connect G7MASS frontend with backend
-fetch("http://localhost:5000/api")
+fetch("https://g7mass-backend.onrender.com/api")
     .then(response => response.json())
     .then(data => {
     console.log("Backend Response:", data);

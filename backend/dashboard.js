@@ -135,7 +135,7 @@ messageFilter.addEventListener("change", () => {
 async function loadAdminDetails() {
     try {
         const response = await fetch(
-            "http://localhost:5000/api/admin/me",
+            "https://g7mass-backend.onrender.com/api/admin/me",
             {
                 headers: {
                     "Authorization": `Bearer ${token}`
@@ -184,7 +184,7 @@ async function loadDashboardStats() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/admin/dashboard-stats",
+            "https://g7mass-backend.onrender.com/api/admin/dashboard-stats",
             {
                 headers: {
                     "Authorization": `Bearer ${token}`
@@ -224,7 +224,7 @@ async function loadAdminAccounts() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/admin/manage",
+            "https://g7mass-backend.onrender.com/api/admin/manage",
             {
                 headers: {
                     "Authorization": `Bearer ${token}`
@@ -280,7 +280,7 @@ if (admin.role !== "superadmin") {
 
         try {
             const response = await fetch(
-                `http://localhost:5000/api/admin/manage/${admin._id}/status`,
+                `https://g7mass-backend.onrender.com/api/admin/manage/${admin._id}/status`,
                 {
                     method: "PATCH",
                     headers: {
@@ -365,7 +365,7 @@ if (admin.role === "admin") {
         try {
 
             const response = await fetch(
-                `http://localhost:5000/api/admin/manage/${admin._id}/permissions`,
+                `https://g7mass-backend.onrender.com/api/admin/manage/${admin._id}/permissions`,
                 {
                     method: "PATCH",
                     headers: {
@@ -527,7 +527,7 @@ if (createAdminForm) {
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/admin/create",
+                "https://g7mass-backend.onrender.com/api/admin/create",
                 {
                     method: "POST",
                     headers: {
@@ -572,7 +572,7 @@ refreshMessages.classList.add("spinning");
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/admin/contacts",
+            "https://g7mass-backend.onrender.com/api/admin/contacts",
             {
                 method: "GET",
                 headers: {
@@ -740,7 +740,7 @@ async function deleteContact(contactId, card) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/admin/contacts/${contactId}`,
+            `https://g7mass-backend.onrender.com/api/admin/contacts/${contactId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -789,7 +789,7 @@ filterMessages();
 async function updateContactStatus(contactId, isRead, status, statusButton) {
     try {
         const response = await fetch(
-            `http://localhost:5000/api/admin/contacts/${contactId}/read`,
+            `https://g7mass-backend.onrender.com/api/admin/contacts/${contactId}/read`,
             {
                 method: "PATCH",
                 headers: {
@@ -832,7 +832,7 @@ document.getElementById("logoutButton").addEventListener("click", async function
 
     try {
 
-        await fetch("http://localhost:5000/api/admin/logout", {
+        await fetch("https://g7mass-backend.onrender.com/api/admin/logout", {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${token}`
@@ -861,7 +861,7 @@ async function loadActivityLogs() {
         activityLogsMessage.textContent = "Loading activity logs...";
 
         const response = await fetch(
-            "http://localhost:5000/api/admin/activity-logs",
+            "https://g7mass-backend.onrender.com/api/admin/activity-logs",
             {
                 method: "GET",
                 headers: {
@@ -962,7 +962,7 @@ async function loadArchivedActivityLogs() {
         archivedLogsMessage.textContent = "Loading archived logs...";
 
         const response = await fetch(
-            "http://localhost:5000/api/admin/archived-activity-logs",
+            "https://g7mass-backend.onrender.com/api/admin/archived-activity-logs",
             {
                 method: "GET",
                 headers: {
@@ -1010,7 +1010,7 @@ async function loadArchivedActivityLogs() {
 
                 try {
                     const restoreResponse = await fetch(
-                        `http://localhost:5000/api/admin/archived-activity-logs/${log._id}/restore`,
+                        `https://g7mass-backend.onrender.com/api/admin/archived-activity-logs/${log._id}/restore`,
                         {
                             method: "PATCH",
                             headers: {
@@ -1086,7 +1086,7 @@ document.getElementById("restoreAllArchivedLogs")
 
         try {
             const response = await fetch(
-                "http://localhost:5000/api/admin/archived-activity-logs/restore-all",
+                "https://g7mass-backend.onrender.com/api/admin/archived-activity-logs/restore-all",
                 {
                     method: "PATCH",
                     headers: {
@@ -1124,7 +1124,7 @@ document.getElementById("clearActivityLogs")
         try {
 
             const response = await fetch(
-                "http://localhost:5000/api/admin/activity-logs",
+                "https://g7mass-backend.onrender.com/api/admin/activity-logs",
                 {
                     method: "DELETE",
                     headers: {
@@ -1162,7 +1162,7 @@ async function loadHackathonStats() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/hackathon/admin/stats",
+            "https://g7mass-backend.onrender.com/api/hackathon/admin/stats",
             {
                 headers: {
                     "Authorization": `Bearer ${token}`
@@ -1248,7 +1248,7 @@ async function loadCareerApplications() {
         });
 
         const response = await fetch(
-            `http://localhost:5000/api/careers/admin/applications?${params}`,
+            `https://g7mass-backend.onrender.com/api/careers/admin/applications?${params}`,
             {
                 headers: {
                     "Authorization": `Bearer ${token}`
@@ -1396,7 +1396,7 @@ async function loadCareerApplications() {
                     try {
 
                         const updateResponse = await fetch(
-                            `http://localhost:5000/api/careers/admin/applications/${application._id}/status`,
+                            `https://g7mass-backend.onrender.com/api/careers/admin/applications/${application._id}/status`,
                             {
                                 method: "PATCH",
                                 headers: {
@@ -1444,7 +1444,7 @@ async function loadCareerApplications() {
                     try {
 
                         const resumeResponse = await fetch(
-                            `http://localhost:5000/api/careers/admin/applications/${application._id}/resume`,
+                            `https://g7mass-backend.onrender.com/api/careers/admin/applications/${application._id}/resume`,
                             {
                                 headers: {
                                     "Authorization": `Bearer ${token}`
@@ -1500,7 +1500,7 @@ async function loadCareerApplications() {
                     try {
 
                         const deleteResponse = await fetch(
-                            `http://localhost:5000/api/careers/admin/applications/${application._id}`,
+                            `https://g7mass-backend.onrender.com/api/careers/admin/applications/${application._id}`,
                             {
                                 method: "DELETE",
                                 headers: {
@@ -1746,7 +1746,7 @@ async function loadCareerOpportunities() {
         });
 
         const response = await fetch(
-            `http://localhost:5000/api/careers/admin/opportunities?${params}`,
+            `https://g7mass-backend.onrender.com/api/careers/admin/opportunities?${params}`,
             {
                 headers: {
                     "Authorization": `Bearer ${token}`
@@ -1926,8 +1926,8 @@ if (careerOpportunityForm) {
 
             const response = await fetch(
                 editId
-                    ? `http://localhost:5000/api/careers/admin/opportunities/${editId}`
-                    : "http://localhost:5000/api/careers/admin/opportunities",
+                    ? `https://g7mass-backend.onrender.com/api/careers/admin/opportunities/${editId}`
+                    : "https://g7mass-backend.onrender.com/api/careers/admin/opportunities",
                 {
                     method: editId ? "PATCH" : "POST",
 
@@ -2102,7 +2102,7 @@ if (careerOpportunitiesList) {
             deleteButton.textContent = "Deleting...";
 
             const response = await fetch(
-                `http://localhost:5000/api/careers/admin/opportunities/${opportunityId}`,
+                `https://g7mass-backend.onrender.com/api/careers/admin/opportunities/${opportunityId}`,
                 {
                     method: "DELETE",
                     headers: {
@@ -2210,7 +2210,7 @@ async function loadHackathonRegistrations() {
     try {
 
         const response = await fetch(
-            "http://localhost:5000/api/hackathon/admin/registrations",
+            "https://g7mass-backend.onrender.com/api/hackathon/admin/registrations",
             {
                 headers: {
                     "Authorization": `Bearer ${token}`

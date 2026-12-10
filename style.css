@@ -4918,3 +4918,171 @@ body {
     color: #8b9fff !important;
     text-shadow: 0 0 12px rgba(57, 135, 255, 0.6);
 }
+/* =====================================
+   G7MASS PREMIUM NAVBAR SPACING FIX
+===================================== */
+
+@media (min-width: 901px) {
+
+    .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 35px;
+    }
+
+    .navbar .logo {
+        flex-shrink: 0;
+        margin-right: 20px;
+    }
+
+    .nav-menu {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        flex: 1;
+        justify-content: flex-end;
+    }
+
+    .nav-menu .nav-ai {
+        margin-right: 8px;
+        padding: 9px 12px;
+        white-space: nowrap;
+        border-radius: 8px;
+        background: rgba(59, 130, 246, 0.10);
+    }
+
+    .nav-menu .nav-ai:hover {
+        background: rgba(59, 130, 246, 0.20);
+    }
+}
+/* G7MASS CAREERS SECTION SPACING */
+
+#careers {
+    display: block;
+    width: 100%;
+    padding: 100px 0;
+    scroll-margin-top: 90px;
+}
+
+@media (max-width: 650px) {
+    #careers {
+        padding: 70px 0;
+    }
+}
+/* =====================================
+   G7MASS INTERNSHIP OPPORTUNITIES
+===================================== */
+
+.internships {
+    padding: 100px 0;
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(59, 130, 246, 0.10),
+            transparent 45%
+        ),
+        #080d1a;
+}
+
+.internships .section-label,
+.internships .section-title,
+.internships .section-description {
+    text-align: center;
+}
+
+.internships .section-title span {
+    color: #60a5fa;
+}
+
+.internships .section-description {
+    max-width: 700px;
+    margin: 15px auto 0;
+    line-height: 1.8;
+}
+
+.internship-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.internship-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 310px;
+    padding: 32px;
+    border-radius: 20px;
+    background: linear-gradient(145deg, #172b4d, #101b35);
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    transition: all 0.35s ease;
+}
+
+.internship-card:hover {
+    transform: translateY(-9px);
+    border-color: rgba(96, 165, 250, 0.65);
+    box-shadow: 0 20px 45px rgba(59, 130, 246, 0.15);
+}
+
+.internship-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.internship-status {
+    padding: 6px 12px;
+    margin-bottom: 17px;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.13);
+    border: 1px solid rgba(96, 165, 250, 0.2);
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.internship-card h3 {
+    color: #ffffff;
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.internship-card p {
+    color: #aab7d0;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.internship-card .btn {
+    margin-top: auto;
+}
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .internship-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 650px) {
+    .internships {
+        padding: 70px 0;
+    }
+
+    .internship-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .internship-card {
+        min-height: auto;
+        padding: 27px;
+    }
+}

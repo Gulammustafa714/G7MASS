@@ -1,0 +1,178 @@
+/* =====================================
+   G7MASS ADMIN – CAREERS SEARCH & FILTERS
+===================================== */
+
+#searchCareerOpportunities,
+#searchCareerApplications,
+#careerOpportunityTypeFilter,
+#careerOpportunityStatusFilter,
+#careerTypeFilter,
+#careerStatusFilter {
+    width: 100%;
+    min-width: 0;
+    height: 50px;
+    padding: 0 16px;
+
+    background: #111827;
+    color: #f8fafc;
+
+    border: 1px solid rgba(148, 163, 184, 0.22);
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-family: inherit;
+
+    outline: none;
+    transition: all 0.25s ease;
+}
+
+/* Search input */
+
+#searchCareerOpportunities,
+#searchCareerApplications {
+    flex: 1;
+    min-width: 220px;
+}
+
+#searchCareerOpportunities::placeholder,
+#searchCareerApplications::placeholder {
+    color: #94a3b8;
+}
+
+/* Dropdown */
+
+#careerOpportunityTypeFilter,
+#careerOpportunityStatusFilter,
+#careerTypeFilter,
+#careerStatusFilter {
+    flex: 0 1 210px;
+    cursor: pointer;
+    appearance: auto;
+}
+
+#careerOpportunityTypeFilter option,
+#careerOpportunityStatusFilter option,
+#careerTypeFilter option,
+#careerStatusFilter option {
+    background: #111827;
+    color: #f8fafc;
+}
+
+/* Focus effect */
+
+#searchCareerOpportunities:focus,
+#searchCareerApplications:focus,
+#careerOpportunityTypeFilter:focus,
+#careerOpportunityStatusFilter:focus,
+#careerTypeFilter:focus,
+#careerStatusFilter:focus {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12);
+}
+
+/* Search and filter layout */
+
+.search-container,
+.filter-container {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin: 20px 0;
+}
+
+/* Refresh button */
+
+#refreshCareerApplications {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+#refreshCareerApplications:hover {
+    transform: rotate(90deg);
+}
+
+/* Mobile responsive */
+
+@media (max-width: 768px) {
+    .search-container,
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    #searchCareerOpportunities,
+    #searchCareerApplications,
+    #careerOpportunityTypeFilter,
+    #careerOpportunityStatusFilter,
+    #careerTypeFilter,
+    #careerStatusFilter {
+        width: 100%;
+        flex: 1 1 auto;
+    }
+
+    #refreshCareerApplications {
+        width: 100%;
+    }
+}
+/* =====================================
+   PREMIUM DELETE OPPORTUNITY BUTTON
+===================================== */
+
+.delete-opportunity-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 10px 20px;
+    min-width: 100px;
+
+    background: linear-gradient(135deg, #3b1118, #641b28);
+    color: #ffb4bd;
+
+    border: 1px solid rgba(255, 85, 105, 0.35);
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+
+    box-shadow: 0 4px 14px rgba(220, 38, 65, 0.10);
+
+    transition: all 0.3s ease;
+}
+
+.delete-opportunity-btn:hover {
+    background: linear-gradient(135deg, #a51f35, #dc354f);
+    color: #ffffff;
+
+    border-color: #ff526b;
+
+    box-shadow: 0 6px 20px rgba(220, 38, 65, 0.30);
+
+    transform: translateY(-2px);
+}
+
+.delete-opportunity-btn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.delete-opportunity-btn:focus-visible {
+    outline: 2px solid #ff526b;
+    outline-offset: 3px;
+}
+
+.delete-opportunity-btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}

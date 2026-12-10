@@ -4,7 +4,7 @@
 
 console.log("G7MASS CAREERS JS LOADED");
 
-const CAREERS_API = "http://localhost:5000/api/careers";
+const CAREERS_API = "https://g7mass-backend.onrender.com/api/careers";
 
 const opportunityContainers = {
     Student: document.getElementById("studentsOpportunityList"),
