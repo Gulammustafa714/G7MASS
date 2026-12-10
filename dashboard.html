@@ -2113,6 +2113,49 @@
    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 
 <script src="dashboard.js"></script>
+<!-- USER DETAILS MODAL -->
+<div id="userDetailsModal" class="user-details-modal" hidden>
 
+    <div class="user-details-content">
+
+        <button type="button" id="closeUserDetails"
+            class="close-user-details">&times;</button>
+
+        <h2>User Profile</h2>
+        <p class="user-details-subtitle">
+            G7MASS Registered User Information
+        </p>
+
+        <div class="user-profile-avatar" id="userProfileAvatar">U</div>
+
+        <h3 id="detailUserName">User Name</h3>
+        <p id="detailUserEmail">user@email.com</p>
+
+        <div class="user-details-grid">
+
+            <div class="user-detail-item">
+                <span>User ID</span>
+                <strong id="detailUserId">—</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Registration Date</span>
+                <strong id="detailUserDate">—</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Email Verification</span>
+                <strong id="detailUserVerification">—</strong>
+            </div>
+
+            <div class="user-detail-item">
+                <span>Account Status</span>
+                <strong id="detailUserStatus">—</strong>
+            </div>
+
+        </div>
+
+    </div>
+</div>
 </body>
 </html>
