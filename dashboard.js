@@ -33,6 +33,7 @@ const nextPage = document.getElementById("nextPage");
 const pageInfo = document.getElementById("pageInfo");
 // Refresh Messages Button
 const refreshMessages = document.getElementById("refreshMessages");
+const dashboardMessage = document.getElementById("dashboardMessage");
 
 let currentPage = 1;
 const messagesPerPage = 5;
@@ -414,6 +415,292 @@ if (admin.role === "admin") {
         adminList.textContent = error.message;
     }
 }
+
+// =====================================
+// G7MASS USER MANAGEMENT
+// =====================================
+
+let currentUsersPage = 1;
+const usersPerPage = 10;
+let usersSearchTimer;
+
+async function loadUsers() {
+
+    const usersList = document.getElementById("usersList");
+    const usersMessage = document.getElementById("usersMessage");
+    const searchInput = document.getElementById("searchUsers");
+
+    if (!usersList || !usersMessage) return;
+
+    usersMessage.textContent = "Loading registered users...";
+    usersList.replaceChildren();
+
+    try {
+
+        const search = searchInput?.value.trim() || "";
+
+        const params = new URLSearchParams({
+            page: currentUsersPage,
+            limit: usersPerPage,
+            search
+        });
+
+        const response = await fetch(
+            `https://g7mass-backend.onrender.com/api/admin/users?${params}`,
+            {
+                headers: {
+                    "Authorization": `Bearer ${token}`
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (response.status === 401) {
+            sessionStorage.removeItem("adminToken");
+            window.location.href = "admin.html";
+            return;
+        }
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to load users.");
+        }
+
+        const users = data.users || [];
+        const pagination = data.pagination || {};
+
+        // Update total users count
+const total = pagination.total ?? users.length;
+
+document.getElementById("userManagementTotal").textContent =
+    data.stats?.total ?? total;
+        // Aggregate statistics will be connected with backend next.
+        document.getElementById("activeUsers").textContent =
+            data.stats?.active ?? "—";
+
+        document.getElementById("inactiveUsers").textContent =
+            data.stats?.inactive ?? "—";
+
+        document.getElementById("verifiedUsers").textContent =
+            data.stats?.verified ?? "—";
+
+        if (users.length === 0) {
+            usersMessage.textContent = "No registered users found.";
+            updateUsersPagination(pagination);
+            return;
+        }
+
+        usersMessage.textContent = `${total} registered users found.`;
+
+        users.forEach(user => {
+
+            const card = document.createElement("div");
+            card.className = "hackathon-registration-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent = user.name;
+
+            const email = document.createElement("p");
+            email.textContent = `Email: ${user.email}`;
+
+            const verification = document.createElement("p");
+            verification.textContent = user.isEmailVerified
+                ? "Email: Verified"
+                : "Email: Not Verified";
+
+            const status = document.createElement("p");
+            status.textContent = user.isActive
+                ? "Account Status: Active"
+                : "Account Status: Inactive";
+
+            const date = document.createElement("p");
+            date.textContent =
+                `Registered: ${new Date(user.createdAt).toLocaleString()}`;
+
+            const statusButton = document.createElement("button");
+
+            statusButton.type = "button";
+            statusButton.textContent = user.isActive
+                ? "Deactivate User"
+                : "Activate User";
+
+            statusButton.addEventListener("click", async () => {
+
+                const action = user.isActive ? "deactivate" : "activate";
+
+                if (!confirm(`Are you sure you want to ${action} this user?`)) {
+                    return;
+                }
+
+                try {
+
+                    statusButton.disabled = true;
+
+                    const updateResponse = await fetch(
+                        `https://g7mass-backend.onrender.com/api/admin/users/${user._id}/status`,
+                        {
+                            method: "PATCH",
+                            headers: {
+                                "Content-Type": "application/json",
+                                "Authorization": `Bearer ${token}`
+                            },
+                            body: JSON.stringify({
+                                isActive: !user.isActive
+                            })
+                        }
+                    );
+
+                    const result = await updateResponse.json();
+
+                    if (!updateResponse.ok) {
+                        throw new Error(result.message || "Unable to update user.");
+                    }
+
+                    await loadUsers();
+                    await loadDashboardStats();
+
+                } catch (error) {
+
+                    alert(error.message);
+                    statusButton.disabled = false;
+
+                }
+
+            });
+
+            const deleteButton = document.createElement("button");
+
+            deleteButton.type = "button";
+            deleteButton.textContent = "Delete User";
+
+            deleteButton.addEventListener("click", async () => {
+
+                if (!confirm(
+                    `Permanently delete the account of ${user.name}?`
+                )) {
+                    return;
+                }
+
+                try {
+
+                    deleteButton.disabled = true;
+
+                    const deleteResponse = await fetch(
+                        `https://g7mass-backend.onrender.com/api/admin/users/${user._id}`,
+                        {
+                            method: "DELETE",
+                            headers: {
+                                "Authorization": `Bearer ${token}`
+                            }
+                        }
+                    );
+
+                    const result = await deleteResponse.json();
+
+                    if (!deleteResponse.ok) {
+                        throw new Error(result.message || "Unable to delete user.");
+                    }
+
+                    await loadUsers();
+                    await loadDashboardStats();
+
+                } catch (error) {
+
+                    alert(error.message);
+                    deleteButton.disabled = false;
+
+                }
+
+            });
+
+            card.append(
+                heading,
+                email,
+                verification,
+                status,
+                date,
+                statusButton,
+                deleteButton
+            );
+
+            usersList.appendChild(card);
+
+        });
+
+        updateUsersPagination(pagination);
+
+    } catch (error) {
+
+        console.error("User Management Error:", error);
+        usersMessage.textContent = error.message;
+
+    }
+
+}
+
+// USER PAGINATION
+
+function updateUsersPagination(pagination = {}) {
+
+    const previousButton = document.getElementById("previousUsersPage");
+    const nextButton = document.getElementById("nextUsersPage");
+    const pageInfo = document.getElementById("usersPageInfo");
+
+    const current = pagination.page || currentUsersPage;
+    const totalPages = pagination.totalPages || 1;
+
+    currentUsersPage = current;
+
+    pageInfo.textContent = `Page ${current} of ${totalPages}`;
+
+    previousButton.disabled = current <= 1;
+    nextButton.disabled = current >= totalPages;
+
+}
+
+// USER SEARCH
+
+document.getElementById("searchUsers")?.addEventListener("input", () => {
+
+    clearTimeout(usersSearchTimer);
+
+    usersSearchTimer = setTimeout(() => {
+        currentUsersPage = 1;
+        loadUsers();
+    }, 400);
+
+});
+
+// REFRESH USERS
+
+document.getElementById("refreshUsers")
+    ?.addEventListener("click", () => {
+
+        loadUsers();
+
+    });
+
+// PREVIOUS PAGE
+
+document.getElementById("previousUsersPage")
+    ?.addEventListener("click", () => {
+
+        if (currentUsersPage > 1) {
+            currentUsersPage--;
+            loadUsers();
+        }
+
+    });
+
+// NEXT PAGE
+
+document.getElementById("nextUsersPage")
+    ?.addEventListener("click", () => {
+
+        currentUsersPage++;
+        loadUsers();
+
+    });
 // INITIALIZE DASHBOARD
 async function initializeDashboard() {
 
@@ -425,7 +712,28 @@ async function initializeDashboard() {
 
     // Dashboard Statistics
     await loadDashboardStats();
+    // User Management - Super Admin Only
 
+const userManagementSection =
+    document.getElementById("userManagementSection");
+
+if (isSuperAdmin && userManagementSection) {
+
+    userManagementSection.removeAttribute("hidden");
+
+    userManagementSection.style.setProperty(
+        "display",
+        "block",
+        "important"
+    );
+
+    await loadUsers();
+
+} else if (userManagementSection) {
+
+    userManagementSection.hidden = true;
+
+}
     // Contact Messages
     if (isSuperAdmin || adminPermissions.viewContacts) {
         loadContacts();
@@ -2491,7 +2799,64 @@ if (refreshMessages) {
         loadContacts();
     });
 }
+// EXPORT CONTACT MESSAGES TO CSV
+function exportContactsCSV() {
 
+    if (!allContacts.length) {
+        alert("No contact messages available to export.");
+        return;
+    }
+
+    const headers = [
+        "Name",
+        "Email",
+        "Subject",
+        "Message",
+        "Status",
+        "Date"
+    ];
+
+    const escapeCSV = (value) => {
+        let text = String(value ?? "");
+
+        if (/^[\s]*[=+\-@]/.test(text)) {
+            text = "'" + text;
+        }
+
+        return `"${text.replace(/"/g, '""')}"`;
+    };
+
+    const rows = allContacts.map(contact => [
+        contact.name,
+        contact.email,
+        contact.subject,
+        contact.message,
+        contact.isRead ? "Read" : "Unread",
+        new Date(contact.createdAt).toLocaleString()
+    ]);
+
+    const csvContent = [
+        headers.map(escapeCSV).join(","),
+        ...rows.map(row => row.map(escapeCSV).join(","))
+    ].join("\r\n");
+
+    const blob = new Blob(
+        ["\uFEFF" + csvContent],
+        { type: "text/csv;charset=utf-8;" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "G7MASS_Contact_Messages.csv";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    URL.revokeObjectURL(url);
+}
 
 // CONTACT CSV EXPORT
 const exportCSV = document.getElementById("exportCSV");

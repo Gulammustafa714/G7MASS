@@ -1241,6 +1241,237 @@ await logAdminActivity(
         }
     }
 );
+// ==========================================
+// G7MASS USER MANAGEMENT APIs
+// SUPER ADMIN ONLY
+// ==========================================
+
+// GET ALL REGISTERED USERS
+app.get(
+    "/api/admin/users",
+    verifyAdmin,
+    requireSuperAdmin,
+    async (req, res) => {
+
+        try {
+
+            const page = Math.max(
+                1,
+                parseInt(req.query.page, 10) || 1
+            );
+
+            const limit = Math.min(
+                50,
+                Math.max(1, parseInt(req.query.limit, 10) || 10)
+            );
+
+            const search = (req.query.search || "").trim();
+
+            const filter = {};
+
+            if (search) {
+
+                const safeSearch = search.replace(
+                    /[.*+?^${}()|[\]\\]/g,
+                    "\\$&"
+                );
+
+                filter.$or = [
+                    { name: { $regex: safeSearch, $options: "i" } },
+                    { email: { $regex: safeSearch, $options: "i" } }
+                ];
+
+            }
+
+            const [
+                users,
+                total,
+                totalUsers,
+                activeUsers,
+                inactiveUsers,
+                verifiedUsers
+            ] = await Promise.all([
+
+                User.find(filter)
+                    .select("name email isEmailVerified isActive createdAt")
+                    .sort({ createdAt: -1 })
+                    .skip((page - 1) * limit)
+                    .limit(limit)
+                    .lean(),
+
+                User.countDocuments(filter),
+
+                User.countDocuments({}),
+
+                User.countDocuments({ isActive: true }),
+
+                User.countDocuments({ isActive: false }),
+
+                User.countDocuments({ isEmailVerified: true })
+
+            ]);
+
+            res.status(200).json({
+
+                status: "success",
+
+                users,
+
+                pagination: {
+                    total,
+                    page,
+                    limit,
+                    totalPages: Math.ceil(total / limit)
+                },
+
+                stats: {
+                    total: totalUsers,
+                    active: activeUsers,
+                    inactive: inactiveUsers,
+                    verified: verifiedUsers
+                }
+
+            });
+
+        } catch (error) {
+
+            console.error("Fetch Users Error:", error.message);
+
+            res.status(500).json({
+                status: "error",
+                message: "Unable to fetch registered users."
+            });
+
+        }
+
+    }
+);
+
+// ACTIVATE / DEACTIVATE USER
+app.patch(
+    "/api/admin/users/:id/status",
+    verifyAdmin,
+    requireSuperAdmin,
+    async (req, res) => {
+
+        try {
+
+            const { id } = req.params;
+            const { isActive } = req.body;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return res.status(400).json({
+                    status: "error",
+                    message: "Invalid user ID."
+                });
+            }
+
+            if (typeof isActive !== "boolean") {
+                return res.status(400).json({
+                    status: "error",
+                    message: "isActive must be true or false."
+                });
+            }
+
+            const user = await User.findByIdAndUpdate(
+                id,
+                { isActive },
+                {
+                    new: true,
+                    runValidators: true
+                }
+            ).select("name email isActive");
+
+            if (!user) {
+                return res.status(404).json({
+                    status: "error",
+                    message: "User not found."
+                });
+            }
+
+            await logAdminActivity(
+                req.admin,
+                isActive ? "USER_ACTIVATED" : "USER_DEACTIVATED",
+                `${isActive ? "Activated" : "Deactivated"} user account: ${user.email}`,
+                user._id
+            );
+
+            res.status(200).json({
+                status: "success",
+                message: `User account ${isActive ? "activated" : "deactivated"} successfully.`,
+                user
+            });
+
+        } catch (error) {
+
+            console.error("Update User Status Error:", error.message);
+
+            res.status(500).json({
+                status: "error",
+                message: "Unable to update user status."
+            });
+
+        }
+
+    }
+);
+
+
+// DELETE USER ACCOUNT
+app.delete(
+    "/api/admin/users/:id",
+    verifyAdmin,
+    requireSuperAdmin,
+    async (req, res) => {
+
+        try {
+
+            const { id } = req.params;
+
+            if (!mongoose.Types.ObjectId.isValid(id)) {
+                return res.status(400).json({
+                    status: "error",
+                    message: "Invalid user ID."
+                });
+            }
+
+            const user = await User.findById(id)
+                .select("name email");
+
+            if (!user) {
+                return res.status(404).json({
+                    status: "error",
+                    message: "User not found."
+                });
+            }
+
+            await User.findByIdAndDelete(id);
+
+            await logAdminActivity(
+                req.admin,
+                "USER_DELETED",
+                `Deleted user account: ${user.email}`,
+                user._id
+            );
+
+            res.status(200).json({
+                status: "success",
+                message: "User account deleted successfully."
+            });
+
+        } catch (error) {
+
+            console.error("Delete User Error:", error.message);
+
+            res.status(500).json({
+                status: "error",
+                message: "Unable to delete user account."
+            });
+
+        }
+
+    }
+);
 // Global Error Handling Middleware
 app.use((err, req, res, next) => {
 
