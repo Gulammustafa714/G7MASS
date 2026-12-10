@@ -176,3 +176,168 @@
     transform: none;
     box-shadow: none;
 }
+/* ==========================================
+   G7MASS - PREMIUM USER MANAGEMENT UI
+========================================== */
+
+/* USER SEARCH BAR */
+
+#userManagementSection .search-container {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 28px 0;
+    padding: 10px;
+    background: rgba(15, 23, 42, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.15);
+    border-radius: 16px;
+    transition: 0.3s ease;
+}
+
+#userManagementSection .search-container:focus-within {
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.10),
+                0 0 25px rgba(56, 189, 248, 0.08);
+}
+
+#searchUsers {
+    flex: 1;
+    min-width: 0;
+    padding: 15px 18px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f8fafc;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+}
+
+#searchUsers::placeholder {
+    color: #64748b;
+}
+
+#refreshUsers {
+    width: 48px;
+    height: 48px;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0ea5e9, #2563eb);
+    color: white;
+    font-size: 23px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#refreshUsers:hover {
+    transform: rotate(180deg);
+    box-shadow: 0 5px 20px rgba(14, 165, 233, 0.35);
+}
+
+
+/* USER CARDS */
+
+#usersList .hackathon-registration-card {
+    position: relative;
+    padding: 25px;
+    margin-bottom: 18px;
+    background: linear-gradient(
+        145deg,
+        rgba(30, 41, 59, 0.95),
+        rgba(15, 23, 42, 0.98)
+    );
+    border: 1px solid rgba(148, 163, 184, 0.13);
+    border-radius: 18px;
+    transition: 0.3s ease;
+}
+
+#usersList .hackathon-registration-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+#usersList .hackathon-registration-card h3 {
+    color: #f8fafc;
+    font-size: 20px;
+    margin-bottom: 14px;
+}
+
+#usersList .hackathon-registration-card p {
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* ACTIVATE / DEACTIVATE BUTTON */
+
+#usersList .hackathon-registration-card button:first-of-type {
+    margin-top: 15px;
+    margin-right: 12px;
+    padding: 12px 20px;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0284c7, #2563eb);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#usersList .hackathon-registration-card button:first-of-type:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(37, 99, 235, 0.3);
+}
+
+
+/* DELETE USER BUTTON */
+
+#usersList .hackathon-registration-card button:last-of-type {
+    margin-top: 15px;
+    padding: 12px 20px;
+    border: 1px solid rgba(239, 68, 68, 0.35);
+    border-radius: 10px;
+    background: linear-gradient(135deg, #991b1b, #dc2626);
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#usersList .hackathon-registration-card button:last-of-type:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #dc2626, #ef4444);
+    box-shadow: 0 7px 20px rgba(239, 68, 68, 0.25);
+}
+
+
+/* BUTTON DISABLED STATE */
+
+#usersList button:disabled,
+#refreshUsers:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 600px) {
+
+    #userManagementSection .search-container {
+        gap: 8px;
+    }
+
+    #usersList .hackathon-registration-card {
+        padding: 18px;
+    }
+
+    #usersList .hackathon-registration-card button {
+        width: 100%;
+        margin: 8px 0 !important;
+    }
+
+}
