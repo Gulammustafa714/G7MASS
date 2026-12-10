@@ -47,7 +47,7 @@
     <link rel="icon" type="image/png" href="/favicon.png">
 </head>
 <body>
-    
+
     <!-- PROJECT HEADER -->
     <header class="header">
         <div class="container header-container">
@@ -180,43 +180,80 @@
                 <h3>Inventory Overview</h3>
                 <span class="dashboard-status">Demo Preview</span>
             </div>
+<!-- MONTHLY SALES CHART -->
 <div class="dashboard-chart">
+
     <h3>Monthly Sales Overview</h3>
     <p>Illustrative sales performance</p>
 
     <div class="chart-bars">
+
         <div class="chart-item">
             <div class="chart-bar" style="height: 40%;"></div>
             <span>Jan</span>
         </div>
-<div class="inventory-list">
-<div class="add-product-form">
 
-    <h3>Add New Product</h3>
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 65%;"></div>
+            <span>Feb</span>
+        </div>
 
-    <input
-        type="text"
-        id="newProductName"
-        placeholder="Enter product name"
-    >
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 50%;"></div>
+            <span>Mar</span>
+        </div>
 
-    <input
-        type="number"
-        id="newProductQuantity"
-        placeholder="Enter quantity"
-        min="0"
-    >
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 85%;"></div>
+            <span>Apr</span>
+        </div>
 
-    <button type="button" id="addProductBtn">
-        + Add Product
-    </button>
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 70%;"></div>
+            <span>May</span>
+        </div>
 
-    <p id="productMessage"></p>
+        <div class="chart-item">
+            <div class="chart-bar" style="height: 100%;"></div>
+            <span>Jun</span>
+        </div>
 
+    </div>
 </div>
+
+<!-- INVENTORY PRODUCTS -->
+<div class="inventory-list">
+
+    <!-- ADD PRODUCT FORM -->
+    <div class="add-product-form">
+
+        <h3>Add New Product</h3>
+
+        <input
+            type="text"
+            id="newProductName"
+            placeholder="Enter product name"
+        >
+
+        <input
+            type="number"
+            id="newProductQuantity"
+            placeholder="Enter quantity"
+            min="0"
+        >
+
+        <button type="button" id="addProductBtn">
+            + Add Product
+        </button>
+
+        <p id="productMessage"></p>
+
+    </div>
+
     <h3>Inventory Products</h3>
 
     <div class="inventory-controls">
+
         <input
             type="text"
             id="productSearch"
@@ -229,6 +266,7 @@
             <option value="low">Low Stock</option>
             <option value="out">Out of Stock</option>
         </select>
+
     </div>
 
     <div class="inventory-product-list">
@@ -259,33 +297,6 @@
 
     </div>
 
-</div>
-
-        <div class="chart-item">
-            <div class="chart-bar" style="height: 65%;"></div>
-            <span>Feb</span>
-        </div>
-
-        <div class="chart-item">
-            <div class="chart-bar" style="height: 50%;"></div>
-            <span>Mar</span>
-        </div>
-
-        <div class="chart-item">
-            <div class="chart-bar" style="height: 85%;"></div>
-            <span>Apr</span>
-        </div>
-
-        <div class="chart-item">
-            <div class="chart-bar" style="height: 70%;"></div>
-            <span>May</span>
-        </div>
-
-        <div class="chart-item">
-            <div class="chart-bar" style="height: 100%;"></div>
-            <span>Jun</span>
-        </div>
-    </div>
 </div>
             <!-- DASHBOARD STATS -->
             <div class="dashboard-stats">

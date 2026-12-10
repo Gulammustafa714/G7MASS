@@ -5086,3 +5086,162 @@ body {
         padding: 27px;
     }
 }
+/* =====================================
+   G7MASS INVENTORY DASHBOARD FIX
+===================================== */
+
+/* Inventory section */
+.inventory-list {
+    width: 100%;
+    margin-top: 45px;
+    position: relative;
+    clear: both;
+}
+
+/* Add Product Form */
+.add-product-form {
+    width: 100%;
+    padding: 25px;
+    margin-bottom: 35px;
+    background: linear-gradient(145deg, #172541, #101b32);
+    border: 1px solid rgba(96, 165, 250, 0.18);
+    border-radius: 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 15px;
+}
+
+.add-product-form h3 {
+    width: 100%;
+    margin: 0 0 5px;
+    color: #ffffff;
+    font-size: 21px;
+}
+
+.add-product-form input {
+    flex: 1;
+    min-width: 180px;
+    height: 48px;
+    padding: 0 15px;
+    background: #0d1930;
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 9px;
+    color: #ffffff;
+    outline: none;
+}
+
+.add-product-form input:focus {
+    border-color: #32d5f5;
+    box-shadow: 0 0 0 3px rgba(50,213,245,0.10);
+}
+
+/* Add Product Button */
+#addProductBtn {
+    min-height: 48px;
+    padding: 0 24px;
+    border: none;
+    border-radius: 9px;
+    background: linear-gradient(120deg, #2868ed, #168ccf);
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+    white-space: nowrap;
+}
+
+#addProductBtn:hover {
+    background: linear-gradient(120deg, #168ccf, #32d5f5);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px rgba(50,213,245,0.2);
+}
+
+#productMessage {
+    width: 100%;
+    margin: 0;
+}
+
+/* Inventory Heading */
+.inventory-list > h3 {
+    margin-bottom: 20px;
+    color: #ffffff;
+}
+
+/* Search and Filter */
+.inventory-controls {
+    width: 100%;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px;
+    gap: 15px;
+    margin-bottom: 22px;
+    align-items: center;
+}
+
+.inventory-controls input,
+.inventory-controls select {
+    width: 100%;
+    height: 48px;
+    box-sizing: border-box;
+    padding: 0 15px;
+    background: #172541;
+    color: #ffffff;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 9px;
+    font-size: 14px;
+    outline: none;
+}
+
+.inventory-controls input:focus,
+.inventory-controls select:focus {
+    border-color: #32d5f5;
+    box-shadow: 0 0 0 3px rgba(50,213,245,0.08);
+}
+
+.inventory-controls input {
+    min-width: 0;
+}
+
+/* Product List */
+.inventory-product-list {
+    width: 100%;
+    min-height: 80px;
+}
+
+.inventory-product {
+    width: 100%;
+    min-height: 55px;
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 120px 130px;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 18px;
+    margin-bottom: 10px;
+    background: #172541;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 9px;
+    color: #cbd5e1;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .add-product-form {
+        padding: 18px;
+    }
+
+    .add-product-form input,
+    #addProductBtn {
+        width: 100%;
+        flex: 1 1 100%;
+    }
+
+    .inventory-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .inventory-product {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+}
