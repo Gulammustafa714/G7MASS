@@ -158,3 +158,174 @@ body {
         font-size: 23px;
     }
 }
+.forgot-password {
+    text-align: right;
+    margin-top: 15px;
+}
+
+.forgot-password a {
+    color: #32d5f5;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.forgot-password a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+/* G7MASS - PREMIUM FORGOT PASSWORD UI */
+
+#forgotPasswordForm #resetEmail {
+    width: 100%;
+    height: 56px;
+    padding: 0 18px;
+    margin: 22px 0 18px;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(50, 213, 245, 0.25);
+    border-radius: 12px;
+
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+
+    transition: all 0.3s ease;
+}
+
+#forgotPasswordForm #resetEmail::placeholder {
+    color: #8996a8;
+}
+
+#forgotPasswordForm #resetEmail:focus {
+    border-color: #32d5f5;
+    background: rgba(50, 213, 245, 0.06);
+    box-shadow: 0 0 0 4px rgba(50, 213, 245, 0.09);
+}
+
+/* PREMIUM SEND OTP BUTTON */
+
+#forgotPasswordForm #sendResetOTP {
+    width: 100%;
+    height: 55px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #32d5f5, #0879e8);
+    color: #06121e;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 8px 25px rgba(20, 160, 230, 0.22);
+}
+
+#forgotPasswordForm #sendResetOTP:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(20, 160, 230, 0.35);
+    background: linear-gradient(135deg, #65e5ff, #168cff);
+}
+
+#forgotPasswordForm #sendResetOTP:active {
+    transform: scale(0.98);
+}
+
+#forgotPasswordForm #sendResetOTP:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+/* G7MASS - PREMIUM PASSWORD RESET FIELDS */
+
+#resetFields {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 22px;
+    animation: resetFieldsReveal 0.5s ease;
+}
+
+#resetFields input {
+    width: 100%;
+    height: 56px;
+    padding: 0 18px;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(50, 213, 245, 0.25);
+    border-radius: 12px;
+
+    color: #ffffff;
+    font-size: 15px;
+    outline: none;
+
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+#resetFields input::placeholder {
+    color: #8996a8;
+}
+
+#resetFields input:focus {
+    border-color: #32d5f5;
+    background: rgba(50, 213, 245, 0.06);
+    box-shadow: 0 0 0 4px rgba(50, 213, 245, 0.09);
+}
+
+/* OTP FIELD */
+
+#resetOTP {
+    letter-spacing: 5px;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* RESET PASSWORD BUTTON */
+
+#resetPasswordBtn {
+    width: 100%;
+    height: 55px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg, #32d5f5, #0879e8);
+    color: #06121e;
+
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 8px 25px rgba(20, 160, 230, 0.22);
+}
+
+#resetPasswordBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(20, 160, 230, 0.35);
+}
+
+#resetPasswordBtn:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+@keyframes resetFieldsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

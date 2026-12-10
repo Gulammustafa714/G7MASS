@@ -390,6 +390,252 @@ router.post("/login", async (req, res) => {
         });
     }
 });
+// SEND PASSWORD RESET OTP
+router.post("/forgot-password/send-otp", async (req, res) => {
+
+    try {
+
+        const { email } = req.body;
+
+        if (!email || typeof email !== "string") {
+            return res.status(400).json({
+                status: "error",
+                message: "Please enter a valid email address."
+            });
+        }
+
+        const normalizedEmail = normalizeEmail(email);
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            return res.status(400).json({
+                status: "error",
+                message: "Please enter a valid email address."
+            });
+        }
+
+        // CHECK ACTIVE VERIFIED USER
+        const user = await User.findOne({
+            email: normalizedEmail,
+            isActive: true,
+            isEmailVerified: true
+        });
+
+        // Generic response to avoid revealing registered emails
+        const genericResponse = {
+            status: "success",
+            message: "If an eligible account exists, a verification code will be sent."
+        };
+
+        if (!user) {
+            return res.status(200).json(genericResponse);
+        }
+
+        // CHECK 60-SECOND COOLDOWN
+        const existingOTP = await PasswordResetOTP.findOne({
+            email: normalizedEmail
+        });
+
+        if (existingOTP) {
+
+            const timeSinceCreation =
+                Date.now() - existingOTP.createdAt.getTime();
+
+            if (timeSinceCreation < 60000) {
+                return res.status(200).json(genericResponse);
+            }
+        }
+
+        // GENERATE OTP
+        const otp = generateOTP();
+
+        const otpHash = hashOTP(otp);
+
+        // SAVE OTP
+        await PasswordResetOTP.findOneAndUpdate(
+            { email: normalizedEmail },
+            {
+                $set: {
+                    otpHash,
+                    expiresAt: new Date(Date.now() + 5 * 60 * 1000),
+                    attempts: 0
+                }
+            },
+            {
+                upsert: true,
+                new: true,
+                setDefaultsOnInsert: true
+            }
+        );
+
+        // SEND EMAIL
+        const sendEmail = req.app.locals.sendEmail;
+
+        if (!sendEmail) {
+            throw new Error("Email service is unavailable.");
+        }
+
+        await sendEmail({
+            to: normalizedEmail,
+            subject: "G7MASS Password Reset Verification",
+            text: `Your G7MASS password reset OTP is ${otp}. It expires in 5 minutes. Do not share this code with anyone.`
+        });
+
+        return res.status(200).json(genericResponse);
+
+    } catch (error) {
+
+        console.error("Password reset OTP error:", error.message);
+
+        return res.status(500).json({
+            status: "error",
+            message: "Unable to process your request right now."
+        });
+
+    }
+
+});
+
+
+// RESET PASSWORD USING OTP
+router.post("/forgot-password/reset", async (req, res) => {
+
+    try {
+
+        const { email, otp, newPassword } = req.body;
+
+        if (
+            !email ||
+            typeof email !== "string" ||
+            !otp ||
+            typeof otp !== "string" ||
+            !/^\d{6}$/.test(otp) ||
+            typeof newPassword !== "string"
+        ) {
+            return res.status(400).json({
+                status: "error",
+                message: "Please provide valid reset details."
+            });
+        }
+
+        const normalizedEmail = normalizeEmail(email);
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(normalizedEmail)) {
+            return res.status(400).json({
+                status: "error",
+                message: "Invalid email address."
+            });
+        }
+
+        if (
+            newPassword.length < 8 ||
+            Buffer.byteLength(newPassword, "utf8") > 72
+        ) {
+            return res.status(400).json({
+                status: "error",
+                message: "Password must be at least 8 characters and within the supported length."
+            });
+        }
+
+        // FIND RESET OTP
+        const otpRecord = await PasswordResetOTP.findOne({
+            email: normalizedEmail
+        });
+
+        if (!otpRecord || otpRecord.expiresAt <= new Date()) {
+            return res.status(400).json({
+                status: "error",
+                message: "OTP is invalid or expired. Please request a new one."
+            });
+        }
+
+        // LIMIT WRONG ATTEMPTS
+        if (otpRecord.attempts >= 5) {
+            return res.status(429).json({
+                status: "error",
+                message: "Too many incorrect attempts. Request a new OTP."
+            });
+        }
+
+        // VERIFY OTP
+        const isValid = compareOTP(otp, otpRecord.otpHash);
+
+        if (!isValid) {
+
+            await PasswordResetOTP.updateOne(
+                {
+                    _id: otpRecord._id,
+                    attempts: { $lt: 5 }
+                },
+                {
+                    $inc: { attempts: 1 }
+                }
+            );
+
+            return res.status(400).json({
+                status: "error",
+                message: "Incorrect OTP."
+            });
+        }
+
+        // CONSUME OTP ONCE
+        const consumedOTP = await PasswordResetOTP.deleteOne({
+            _id: otpRecord._id,
+            otpHash: otpRecord.otpHash,
+            expiresAt: { $gt: new Date() },
+            attempts: { $lt: 5 }
+        });
+
+        if (consumedOTP.deletedCount !== 1) {
+            return res.status(400).json({
+                status: "error",
+                message: "OTP is invalid, expired, or already used."
+            });
+        }
+
+        // HASH NEW PASSWORD
+        const hashedPassword = await bcrypt.hash(newPassword, 12);
+
+        // UPDATE USER PASSWORD
+        const updatedUser = await User.findOneAndUpdate(
+            {
+                email: normalizedEmail,
+                isActive: true,
+                isEmailVerified: true
+            },
+            {
+                $set: {
+                    password: hashedPassword
+                }
+            },
+            {
+                new: true
+            }
+        );
+
+        if (!updatedUser) {
+            return res.status(400).json({
+                status: "error",
+                message: "Unable to reset password. Please try again."
+            });
+        }
+
+        return res.status(200).json({
+            status: "success",
+            message: "Your password has been reset successfully. Please login."
+        });
+
+    } catch (error) {
+
+        console.error("Password reset error:", error.message);
+
+        return res.status(500).json({
+            status: "error",
+            message: "Unable to reset password right now."
+        });
+
+    }
+
+});
 // GET LOGGED-IN USER DETAILS
 
 router.get("/me", verifyUser, (req, res) => {
