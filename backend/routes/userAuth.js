@@ -5,6 +5,7 @@ const jwt = require("jsonwebtoken");
 
 const User = require("../models/User");
 const UserOTP = require("../models/UserOTP");
+const PasswordResetOTP = require("../models/PasswordResetOTP");
 
 const { verifyUser } = require("../middleware/userAuth");
 const router = express.Router();
