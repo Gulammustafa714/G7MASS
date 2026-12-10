@@ -850,3 +850,199 @@ body.careers-page {
     font-weight: 700;
     cursor: pointer;
 }
+/* =========================================
+   G7MASS CAREERS - APPLICATION UI FIX
+========================================= */
+
+/* DYNAMIC APPLY BUTTON */
+
+.careers-opportunity-card > button.careers-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-width: 145px;
+
+    margin-top: 22px;
+    padding: 13px 25px;
+
+    border: 1px solid rgba(50, 213, 245, 0.35);
+    border-radius: 9px;
+
+    background: linear-gradient(120deg, #2868ed, #168ccf);
+
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.careers-opportunity-card > button.careers-btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(41, 120, 255, 0.3);
+}
+
+.careers-opportunity-card > button.careers-btn-primary:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* APPLICATION MODAL */
+
+.career-application-modal {
+    box-sizing: border-box;
+    overflow-y: auto;
+    align-items: flex-start;
+}
+
+.career-application-modal.active {
+    display: flex !important;
+}
+
+.career-application-box {
+    box-sizing: border-box;
+    width: min(750px, 100%);
+    margin: auto;
+    flex-shrink: 0;
+}
+
+.career-application-box * {
+    box-sizing: border-box;
+}
+
+.career-application-box form {
+    width: 100%;
+}
+
+.career-application-box input,
+.career-application-box button {
+    font-family: inherit;
+    font-size: 14px;
+}
+
+/* CLOSE BUTTON */
+
+.career-application-box .close-application {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    padding: 0;
+
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 10px;
+
+    background: rgba(255,255,255,0.05);
+    color: #ffffff;
+
+    font-size: 27px;
+    line-height: 1;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.career-application-box .close-application:hover {
+    background: rgba(239,68,68,0.15);
+    border-color: #ef4444;
+    color: #ff7777;
+}
+
+/* SUBMIT BUTTON */
+
+#submitCareerApplication {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    font-size: 15px;
+}
+
+/* APPLICATION MESSAGE */
+
+#applicationFormMessage {
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+/* TRACKING SECTION */
+
+#application-tracking .container {
+    width: min(1200px, 90%);
+    margin: auto;
+}
+
+#application-tracking .section-title {
+    color: #ffffff;
+}
+
+#application-tracking .section-description {
+    color: var(--career-muted);
+}
+
+/* MOBILE FIX */
+
+@media (max-width: 600px) {
+
+    .career-application-modal {
+        padding: 12px;
+    }
+
+    .career-application-box {
+        width: 100%;
+        max-height: 94vh;
+        padding: 65px 18px 22px;
+        border-radius: 14px;
+    }
+
+    .career-application-box .close-application {
+        top: 12px;
+        right: 12px;
+    }
+
+    .application-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .careers-opportunity-card > button.careers-btn-primary {
+        width: 100%;
+    }
+
+}
+/* PREMIUM RESUME FILE UPLOAD BUTTON */
+
+.career-application-box input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid rgba(50, 213, 245, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    color: #a5b1c7;
+    cursor: pointer;
+}
+
+.career-application-box input[type="file"]::file-selector-button {
+    margin-right: 15px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(120deg, #2868ed, #168ccf);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.career-application-box input[type="file"]::file-selector-button:hover {
+    background: linear-gradient(120deg, #168ccf, #32d5f5);
+    box-shadow: 0 5px 18px rgba(50, 213, 245, 0.25);
+    transform: translateY(-2px);
+}
