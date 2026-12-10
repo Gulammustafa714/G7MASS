@@ -341,3 +341,114 @@
     }
 
 }
+/* USER DETAILS MODAL */
+
+#userDetailsModal[hidden] {
+    display: none !important;
+}
+
+.user-details-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.user-details-content {
+    position: relative;
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    border: 1px solid rgba(0, 200, 255, 0.25);
+    border-radius: 20px;
+    background: #101827;
+    color: #fff;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.close-user-details {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    border: none;
+    background: transparent;
+    color: #fff;
+    font-size: 30px;
+    cursor: pointer;
+}
+
+.user-profile-avatar {
+    width: 75px;
+    height: 75px;
+    margin: 25px auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #087cff, #00d4ff);
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.user-details-subtitle {
+    color: #94a3b8;
+}
+
+.user-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+    text-align: left;
+}
+
+.user-detail-item {
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 12px;
+    background: rgba(255,255,255,0.04);
+    overflow-wrap: anywhere;
+}
+
+.user-detail-item span {
+    display: block;
+    margin-bottom: 8px;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.user-detail-item strong {
+    font-size: 13px;
+    color: #fff;
+}
+
+.user-details-button {
+    margin: 5px;
+    padding: 10px 16px;
+    border: 1px solid #0ea5e9;
+    border-radius: 8px;
+    background: rgba(14, 165, 233, 0.12);
+    color: #38bdf8;
+    cursor: pointer;
+}
+
+.user-details-button:hover {
+    background: #0284c7;
+    color: #fff;
+}
+
+@media (max-width: 500px) {
+    .user-details-content {
+        padding: 25px 18px;
+    }
+
+    .user-details-grid {
+        grid-template-columns: 1fr;
+    }
+}

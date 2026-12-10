@@ -308,6 +308,16 @@ if (admin.role !== "superadmin") {
     });
 
     card.appendChild(statusButton);
+    const detailsButton = document.createElement("button");
+detailsButton.type = "button";
+detailsButton.textContent = "View Details";
+detailsButton.className = "user-details-button";
+
+detailsButton.addEventListener("click", () => {
+    openUserDetails(user);
+});
+
+card.appendChild(detailsButton);
 }
 // Permission Management for Regular Admins
 if (admin.role === "admin") {
@@ -567,7 +577,15 @@ document.getElementById("userManagementTotal").textContent =
                 }
 
             });
+         const detailsButton = document.createElement("button");
 
+detailsButton.type = "button";
+detailsButton.textContent = "View Details";
+detailsButton.className = "user-details-button";
+
+detailsButton.addEventListener("click", () => {
+    openUserDetails(user);
+});
             const deleteButton = document.createElement("button");
 
             deleteButton.type = "button";
@@ -613,16 +631,16 @@ document.getElementById("userManagementTotal").textContent =
 
             });
 
-            card.append(
-                heading,
-                email,
-                verification,
-                status,
-                date,
-                statusButton,
-                deleteButton
-            );
-
+          card.append(
+    heading,
+    email,
+    verification,
+    status,
+    date,
+    statusButton,
+    detailsButton,
+    deleteButton
+);
             usersList.appendChild(card);
 
         });
@@ -637,7 +655,64 @@ document.getElementById("userManagementTotal").textContent =
     }
 
 }
+// USER DETAILS MODAL
 
+function openUserDetails(user) {
+    const modal = document.getElementById("userDetailsModal");
+
+    if (!modal) return;
+
+    document.getElementById("userProfileAvatar").textContent =
+        (user.name || "U").trim().charAt(0).toUpperCase();
+
+    document.getElementById("detailUserName").textContent =
+        user.name || "—";
+
+    document.getElementById("detailUserEmail").textContent =
+        user.email || "—";
+
+    document.getElementById("detailUserId").textContent =
+        user._id || "—";
+
+    document.getElementById("detailUserDate").textContent =
+        user.createdAt
+            ? new Date(user.createdAt).toLocaleString()
+            : "—";
+
+    document.getElementById("detailUserVerification").textContent =
+        user.isEmailVerified ? "Verified" : "Not Verified";
+
+    document.getElementById("detailUserStatus").textContent =
+        user.isActive ? "Active" : "Inactive";
+
+    modal.hidden = false;
+    modal.setAttribute("aria-hidden", "false");
+}
+
+function closeUserDetails() {
+    const modal = document.getElementById("userDetailsModal");
+
+    if (modal) {
+        modal.hidden = true;
+        modal.setAttribute("aria-hidden", "true");
+    }
+}
+
+document.getElementById("closeUserDetails")
+    ?.addEventListener("click", closeUserDetails);
+
+document.getElementById("userDetailsModal")
+    ?.addEventListener("click", function (event) {
+        if (event.target.id === "userDetailsModal") {
+            closeUserDetails();
+        }
+    });
+
+document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape") {
+        closeUserDetails();
+    }
+});
 // USER PAGINATION
 
 function updateUsersPagination(pagination = {}) {
