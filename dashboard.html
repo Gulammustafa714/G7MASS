@@ -1646,7 +1646,86 @@
     <h1 id="totalActivities">0</h1>
 </div>
 
+<!-- G7MASS USER MANAGEMENT -->
 
+<section id="userManagementSection" hidden>
+
+    <div class="contacts-container">
+
+        <h2>👥 User Management</h2>
+
+        <p>
+            Manage registered G7MASS users, verify email status
+            and control account access.
+        </p>
+
+        <div class="hackathon-stats">
+
+            <div class="stats-card">
+                <h3>Total Registered Users</h3>
+                <h1 id="userManagementTotal">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Active Users</h3>
+                <h1 id="activeUsers">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Inactive Users</h3>
+                <h1 id="inactiveUsers">0</h1>
+            </div>
+
+            <div class="stats-card">
+                <h3>Verified Emails</h3>
+                <h1 id="verifiedUsers">0</h1>
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchUsers"
+                placeholder="Search users by name or email..."
+            >
+
+            <button
+                type="button"
+                id="refreshUsers"
+                class="refresh-button"
+            >
+                ↻
+            </button>
+
+        </div>
+
+        <div id="usersMessage">
+            Loading registered users...
+        </div>
+
+        <div id="usersList"></div>
+
+        <div class="pagination-container">
+
+            <button id="previousUsersPage" disabled>
+                Previous
+            </button>
+
+            <span id="usersPageInfo">Page 1</span>
+
+            <button id="nextUsersPage" disabled>
+                Next
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
 <!-- G7MASS HACKATHON MANAGEMENT -->
 
 <section id="hackathonManagementSection" hidden>
