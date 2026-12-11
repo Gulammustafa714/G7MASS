@@ -49,24 +49,18 @@ function createOpportunityCard(opportunity) {
 
     const status = document.createElement("span");
     status.className = "careers-status";
-    status.textContent = "Applications Open";
+    status.textContent = "Coming Soon";
 
-    const applyButton = document.createElement("button");
-
-    applyButton.type = "button";
-    applyButton.className = "careers-btn careers-btn-primary";
-    applyButton.textContent = "Apply Now";
-
-    applyButton.dataset.opportunityId = opportunity._id;
-    applyButton.dataset.opportunityTitle = opportunity.title;
-    applyButton.dataset.applicationType = opportunity.applicationType;
+    const comingSoonButton = document.createElement("span");
+    comingSoonButton.className = "careers-btn careers-btn-disabled";
+    comingSoonButton.textContent = "Coming Soon";
 
     card.append(
         title,
         description,
         meta,
         status,
-        applyButton
+        comingSoonButton
     );
 
     return card;

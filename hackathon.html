@@ -60,7 +60,7 @@
             <a href="#grand-finale">Grand Finale</a>
         </nav>
 
-        <a href="#register" class="nav-btn">Register Now</a>
+       <span class="nav-btn coming-soon-btn">Coming Soon</span>
     </header>
 
 
@@ -88,10 +88,9 @@
                 and build technology that can shape the future.
             </p>
 
-            <div class="hero-buttons">
-                <a href="#register" class="primary-btn">
-                    Register Now
-                </a>
+          <span class="primary-btn coming-soon-btn">
+    Coming Soon
+</span>
 
                 <a href="#about" class="secondary-btn">
                     Explore Hackathon
@@ -280,117 +279,33 @@ and an opportunity to present their projects in the Grand Finale.
 
 </section>
 
-    <!-- REGISTRATION SECTION -->
-   <!-- HACKATHON REGISTRATION -->
-<section class="section register-section" id="register">
+  <!-- HACKATHON COMING SOON -->
+<section class="section register-section coming-soon-section" id="register">
 
-    <span class="section-label">REGISTRATION</span>
+    <span class="section-label">REGISTRATION NOT OPEN</span>
 
-    <h2>Join the <span>Innovation Revolution</span></h2>
+    <h2>Something Big Is <span>Coming Soon</span></h2>
 
     <p>
-        Register yourself or your team for G7MASS Hackathon – Season 1.
+        G7MASS Hackathon – Season 1 is currently under preparation.
+        We are working to bring an exciting innovation experience
+        for students across India.
     </p>
 
-    <form class="hackathon-form" id="registrationForm">
+    <div class="coming-soon-content">
+        <div class="coming-soon-icon">🚀</div>
 
-        <div class="form-grid">
+        <h3>Stay Tuned!</h3>
 
-            <div class="form-group">
-                <label>Full Name *</label>
-                <input type="text" name="fullName"
-                    placeholder="Enter your full name" required>
-            </div>
+        <p>
+            Registration details and important announcements
+            will be shared here once the event is officially launched.
+        </p>
 
-            <div class="form-group">
-                <label>Email Address *</label>
-                <input type="email" name="email"
-                    placeholder="Enter your personal email" required>
-            </div>
-
-            <div class="form-group">
-                <label>Mobile Number *</label>
-                <input type="tel" name="phone"
-                    placeholder="Enter mobile number" required>
-            </div>
-
-            <div class="form-group">
-                <label>College / University *</label>
-                <input type="text" name="college"
-                    placeholder="Enter college name" required>
-            </div>
-
-            <div class="form-group">
-                <label>Academic Year *</label>
-                <select name="academicYear" required>
-                    <option value="">Select Year</option>
-                    <option>1st Year</option>
-                    <option>2nd Year</option>
-                    <option>3rd Year</option>
-                    <option>4th Year</option>
-                    <option>Other</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label>Participation Type *</label>
-                <select name="participationType" id="participationType" required>
-                    <option value="">Select Participation</option>
-                    <option value="Solo">Solo</option>
-                    <option value="Team">Team</option>
-                </select>
-            </div>
-
-            <div class="form-group" id="teamNameGroup" hidden>
-                <label>Team Name</label>
-                <input type="text" name="teamName"
-                    placeholder="Enter your team name">
-            </div>
-
-            <div class="form-group">
-                <label>Select Hackathon Track *</label>
-                <select name="track" required>
-                    <option value="">Choose Track</option>
-                    <option>AI & Machine Learning</option>
-                    <option>Web & App Development</option>
-                    <option>Cybersecurity</option>
-                    <option>Cloud Computing</option>
-                    <option>Business Innovation</option>
-                    <option>IT & Technology Services</option>
-                    <option>Open Innovation</option>
-                </select>
-            </div>
-
-        </div>
-
-        <div class="form-group team-members" id="teamMembersGroup" hidden>
-            <label>Team Members Details</label>
-            <textarea name="teamMembers" rows="4"
-                placeholder="Enter team members' names and email addresses"></textarea>
-        </div>
-
-        <div class="form-group">
-            <label>Project Idea (Optional)</label>
-            <textarea name="projectIdea" rows="4"
-                placeholder="Briefly describe your project idea"></textarea>
-        </div>
-
-        <label class="consent">
-            <input type="checkbox" name="agreement" required>
-            I confirm that the information provided is accurate.
-        </label>
-
-        <button type="submit" class="primary-btn">
-            Submit Registration
-        </button>
-
-        <p id="registrationMessage"></p>
-
-    </form>
+        <span class="coming-soon-badge">COMING SOON</span>
+    </div>
 
 </section>
-
-
     <!-- FOOTER -->
     <footer class="hack-footer">
 
@@ -402,124 +317,6 @@ and an opportunity to present their projects in the Grand Finale.
 
     </footer>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
 
-    const participationType = document.getElementById("participationType");
-    const teamNameGroup = document.getElementById("teamNameGroup");
-    const teamMembersGroup = document.getElementById("teamMembersGroup");
-
-    const teamName = document.querySelector('[name="teamName"]');
-    const teamMembers = document.querySelector('[name="teamMembers"]');
-
-    const registrationForm = document.getElementById("registrationForm");
-    const registrationMessage = document.getElementById("registrationMessage");
-
-    // SHOW / HIDE TEAM FIELDS
-    participationType.addEventListener("change", function () {
-
-        const isTeam = this.value === "Team";
-
-        teamNameGroup.hidden = !isTeam;
-        teamMembersGroup.hidden = !isTeam;
-
-        teamName.required = isTeam;
-        teamMembers.required = isTeam;
-
-        if (!isTeam) {
-            teamName.value = "";
-            teamMembers.value = "";
-            teamMembers.setCustomValidity("");
-        }
-    });
-
-    // VALIDATE TEAM MEMBERS
-    teamMembers.addEventListener("input", function () {
-
-        if (participationType.value !== "Team") return;
-
-        const members = this.value
-            .split("\n")
-            .map(member => member.trim())
-            .filter(Boolean);
-
-        if (members.length > 3) {
-            this.setCustomValidity("Maximum 3 additional team members allowed.");
-        } else {
-            this.setCustomValidity("");
-        }
-    });
-
-    // SUBMIT REGISTRATION
-    registrationForm.addEventListener("submit", async function (event) {
-
-        event.preventDefault();
-
-        registrationMessage.textContent = "Submitting registration...";
-        registrationMessage.style.color = "#00d4ff";
-
-        if (participationType.value === "Team") {
-
-            const members = teamMembers.value
-                .split("\n")
-                .map(member => member.trim())
-                .filter(Boolean);
-
-            if (members.length < 1 || members.length > 3) {
-
-                registrationMessage.textContent =
-                    "Team must have 1–3 additional members besides the team leader.";
-
-                registrationMessage.style.color = "#ff6b6b";
-                return;
-            }
-        }
-
-        try {
-
-            const formData = Object.fromEntries(
-                new FormData(registrationForm).entries()
-            );
-
-            const response = await fetch(
-                "https://g7mass-backend.onrender.com/api/hackathon/register",
-                {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
-                    body: JSON.stringify(formData)
-                }
-            );
-
-            const result = await response.json();
-
-            if (!response.ok) {
-                throw new Error(result.message || "Registration failed.");
-            }
-
-            registrationMessage.textContent =
-                "Registration successful! ID: " + result.registrationId;
-
-            registrationMessage.style.color = "#00ff9d";
-
-            registrationForm.reset();
-
-            teamNameGroup.hidden = true;
-            teamMembersGroup.hidden = true;
-
-        } catch (error) {
-
-            registrationMessage.textContent =
-                error.message || "Server connection failed. Please try again.";
-
-            registrationMessage.style.color = "#ff6b6b";
-        }
-
-    });
-
-});
-
-</script>
 </body>
 </html>

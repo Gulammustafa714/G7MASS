@@ -105,121 +105,18 @@ router.get(
     }
 );
 // REGISTER PARTICIPANT
-router.post("/register", async (req, res) => {
+// REGISTRATION TEMPORARILY CLOSED
+// ===============================
+// HACKATHON REGISTRATION CLOSED
+// ===============================
 
-    try {
+router.post("/register", (req, res) => {
 
-        const {
-            fullName,
-            email,
-            phone,
-            college,
-            academicYear,
-            participationType,
-            teamName,
-            teamMembers,
-            track,
-            projectIdea
-        } = req.body;
-
-        // Required field validation
-        if (
-            !fullName?.trim() ||
-            !email?.trim() ||
-            !phone?.trim() ||
-            !college?.trim() ||
-            !academicYear ||
-            !participationType ||
-            !track
-        ) {
-            return res.status(400).json({
-                success: false,
-                message: "Please fill all required fields."
-            });
-        }
-
-        // Email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailRegex.test(email)) {
-            return res.status(400).json({
-                success: false,
-                message: "Please enter a valid email address."
-            });
-        }
-
-        // Indian mobile number validation
-        if (!/^[6-9]\d{9}$/.test(phone.trim())) {
-            return res.status(400).json({
-                success: false,
-                message: "Please enter a valid 10-digit Indian mobile number."
-            });
-        }
-
-        // Participation validation
-        if (!["Solo", "Team"].includes(participationType)) {
-            return res.status(400).json({
-                success: false,
-                message: "Invalid participation type."
-            });
-        }
-
-        // Track validation
-        if (!allowedTracks.includes(track)) {
-            return res.status(400).json({
-                success: false,
-                message: "Please select a valid hackathon track."
-            });
-        }
-
-        // Team validation
-        if (participationType === "Team") {
-
-            const members = (teamMembers || "")
-                .split("\n")
-                .map(member => member.trim())
-                .filter(Boolean);
-
-            if (!teamName?.trim() || members.length < 1 || members.length > 3) {
-                return res.status(400).json({
-                    success: false,
-                    message: "Team must have a name and 1–3 additional members besides the team leader."
-                });
-            }
-        }
-
-        // Save registration
-        const registration = await HackathonRegistration.create({
-
-            fullName: fullName.trim(),
-            email: email.trim().toLowerCase(),
-            phone: phone.trim(),
-            college: college.trim(),
-            academicYear,
-            participationType,
-            teamName: participationType === "Team" ? teamName.trim() : "",
-            teamMembers: participationType === "Team" ? teamMembers.trim() : "",
-            track,
-            projectIdea: projectIdea || ""
-
-        });
-
-        return res.status(201).json({
-            success: true,
-            message: "Hackathon registration submitted successfully!",
-            registrationId: registration._id
-        });
-
-    } catch (error) {
-
-        console.error("Hackathon Registration Error:", error);
-
-        return res.status(500).json({
-            success: false,
-            message: "Registration failed. Please try again later."
-        });
-
-    }
+    return res.status(503).json({
+        success: false,
+        registrationClosed: true,
+        message: "G7MASS Hackathon registrations are currently closed. Stay tuned for updates!"
+    });
 
 });
 
