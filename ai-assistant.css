@@ -39,11 +39,14 @@ button {
     width: 270px;
     min-width: 270px;
     height: 100vh;
+    height: 100dvh;
     padding: 28px 20px;
     display: flex;
     flex-direction: column;
     background: #0d1423;
     border-right: 1px solid rgba(255,255,255,0.08);
+    overflow: hidden;
+    flex-shrink: 0;
 }
 
 .ai-brand h2 {
@@ -85,9 +88,11 @@ button {
     letter-spacing: 1px;
     margin-bottom: 15px;
 }
-
 .sidebar-link {
     width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     padding: 12px;
     margin-bottom: 7px;
     border: none;
@@ -95,7 +100,20 @@ button {
     background: transparent;
     color: #aebbd0;
     text-align: left;
-    transition: 0.3s;
+    font-size: 13px;
+    transition: 0.3s ease;
+}
+
+.sidebar-link svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    opacity: 0.85;
+    transition: 0.3s ease;
+}
+
+.sidebar-link span {
+    line-height: 1.4;
 }
 
 .sidebar-link:hover,
@@ -104,35 +122,10 @@ button {
     color: #60a5fa;
 }
 
-.chat-history {
-    margin-top: 35px;
+.sidebar-link:hover svg,
+.sidebar-link.active svg {
+    opacity: 1;
 }
-
-.empty-history {
-    color: #718096;
-    font-size: 12px;
-    line-height: 1.6;
-}
-
-.sidebar-bottom {
-    margin-top: auto;
-    padding-top: 20px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-}
-
-.sidebar-bottom p {
-    color: #60a5fa;
-    font-size: 13px;
-    font-weight: bold;
-}
-
-.sidebar-bottom span {
-    display: block;
-    margin-top: 7px;
-    color: #718096;
-    font-size: 11px;
-}
-
 
 /* ==============================
    MAIN CHAT AREA
@@ -286,43 +279,53 @@ button {
 
 
 /* ==============================
-   CHAT INPUT
+   G7MASS AI - CHAT INPUT
 ================================ */
 
 .ai-input-area {
     width: 100%;
-    padding: 15px 30px 20px;
+    padding: 18px 30px 22px;
 }
 
 .ai-input-box {
-    max-width: 850px;
-    min-height: 65px;
+    width: 100%;
+    max-width: 900px;
+    min-height: 76px;
     margin: auto;
-    padding: 10px 12px 10px 20px;
+    padding: 12px 14px 12px 22px;
+
     display: flex;
-    align-items: center;
-    gap: 12px;
+    align-items: flex-end;
+    gap: 14px;
+
     border: 1px solid rgba(96,165,250,0.3);
-    border-radius: 16px;
+    border-radius: 18px;
     background: #111c30;
     transition: 0.3s;
 }
 
 .ai-input-box:focus-within {
     border-color: #60a5fa;
-    box-shadow: 0 0 20px rgba(59,130,246,0.12);
+    box-shadow: 0 0 22px rgba(59,130,246,0.15);
 }
 
 .ai-input-box textarea {
     flex: 1;
     min-width: 0;
-    max-height: 150px;
+    min-height: 50px;
+    max-height: 180px;
+
+    padding: 13px 0;
+
     resize: none;
+    overflow-y: auto;
     border: none;
     outline: none;
+
     background: transparent;
     color: #ffffff;
-    font-size: 14px;
+
+    font-size: 15px;
     line-height: 1.6;
 }
 
@@ -331,13 +334,17 @@ button {
 }
 
 .ai-input-box button {
-    width: 42px;
-    height: 42px;
+    flex: 0 0 48px;
+    width: 48px;
+    height: 48px;
+
     border: none;
-    border-radius: 11px;
+    border-radius: 13px;
+
     background: linear-gradient(135deg, #2563eb, #7c3aed);
     color: white;
-    font-size: 23px;
+
+    font-size: 25px;
     transition: 0.3s;
 }
 
@@ -351,7 +358,6 @@ button {
     font-size: 10px;
     text-align: center;
 }
-
 
 /* ==============================
    MOBILE RESPONSIVENESS
@@ -383,11 +389,29 @@ button {
         padding: 15px;
     }
 
-    .ai-input-area {
-        padding: 12px 12px 18px;
-    }
-
+   .ai-input-area {
+    padding: 12px 14px 18px;
 }
+
+.ai-input-box {
+    min-height: 72px;
+    padding: 10px 11px 10px 16px;
+    gap: 10px;
+    border-radius: 15px;
+}
+
+.ai-input-box textarea {
+    min-height: 50px;
+    max-height: 180px;
+    font-size: 15px;
+}
+.ai-input-box button {
+    flex-basis: 46px;
+    width: 46px;
+    height: 46px;
+}
+
+} /* End of 768px mobile media query */
 
 @media (max-width: 480px) {
 
@@ -532,155 +556,161 @@ button {
     font-family: Consolas, monospace;
     font-size: 0.9em;
 }
-/* =========================
-   CHAT HISTORY DESIGN
-========================= */
+/* =================================
+   G7MASS AI - PREMIUM CHAT HISTORY
+================================= */
 
 .chat-history-item {
-    padding: 12px 14px;
-    margin: 6px 0;
-    border-radius: 9px;
-    color: #cbd5e1;
-    font-size: 14px;
-    cursor: pointer;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    transition: all 0.2s ease;
-}
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    padding: 10px 10px 10px 13px;
+    margin: 5px 0;
 
-.chat-history-item:hover {
-    background: rgba(59, 130, 246, 0.15);
-    color: #60a5fa;
-}
-
-.chat-history-item.active {
-    background: rgba(59, 130, 246, 0.2);
-    color: #60a5fa;
-}
-/* DELETE CHAT BUTTON */
-
-.chat-history-item {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-}
 
-.delete-chat-btn {
-    flex-shrink: 0;
-    border: none;
+    border: 1px solid transparent;
+    border-radius: 10px;
+
     background: transparent;
-    color: #94a3b8;
-    font-size: 20px;
+    color: #cbd5e1;
+
     cursor: pointer;
-    opacity: 0;
-    transition: 0.2s ease;
+    transition: all 0.25s ease;
 }
 
-.chat-history-item:hover .delete-chat-btn {
-    opacity: 1;
+.chat-history-item:hover {
+    background: rgba(96,165,250,0.08);
+    border-color: rgba(96,165,250,0.12);
 }
 
-.delete-chat-btn:hover {
-    color: #ef4444;
-}
-/* RENAME CHAT BUTTON */
-
-.rename-chat-btn {
-    flex-shrink: 0;
-    border: none;
-    background: transparent;
-    color: #94a3b8;
-    font-size: 16px;
-    cursor: pointer;
-    opacity: 0;
-    transition: 0.2s ease;
-}
-
-.chat-history-item:hover .rename-chat-btn {
-    opacity: 1;
-}
-
-.rename-chat-btn:hover {
+.chat-history-item.active {
+    background: rgba(59,130,246,0.14);
+    border-color: rgba(96,165,250,0.2);
     color: #60a5fa;
 }
-/* CHAT HISTORY LAYOUT FIX */
 
-.chat-history-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    width: 100%;
-    min-width: 0;
-}
+/* CHAT TITLE */
 
 .chat-history-title {
     flex: 1;
     min-width: 0;
+
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
 }
+
+/* ACTION BUTTONS */
 
 .chat-history-actions {
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 12px;
+    gap: 5px;
     flex-shrink: 0;
 }
 
-.chat-history-actions .rename-chat-btn,
-.chat-history-actions .delete-chat-btn {
+/* COMMON BUTTON STYLE */
+
+.chat-history-actions button {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    padding: 0;
+
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 26px;
-    height: 28px;
-    padding: 0;
-    opacity: 0.7;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: transparent;
+    cursor: pointer;
+
+    opacity: 0.75;
+    transition: all 0.2s ease;
 }
 
-.chat-history-actions button:hover {
+/* SVG ICONS */
+
+.chat-history-actions button svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+}
+
+/* EDIT BUTTON */
+
+.rename-chat-btn {
+    color: #94a3b8;
+}
+
+.rename-chat-btn:hover {
+    color: #60a5fa;
+    background: rgba(59,130,246,0.15);
+    border-color: rgba(96,165,250,0.2);
     opacity: 1;
 }
-/* ALWAYS SHOW CHAT ACTION BUTTONS */
 
-.chat-history-actions {
-    display: flex !important;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
+/* DELETE BUTTON */
+
+.delete-chat-btn {
+    color: #94a3b8;
 }
 
-.chat-history-actions .rename-chat-btn,
-.chat-history-actions .delete-chat-btn {
-    display: flex !important;
-    visibility: visible !important;
-    opacity: 1 !important;
-    align-items: center;
-    justify-content: center;
-    width: 28px;
-    height: 28px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
+.delete-chat-btn:hover {
+    color: #f87171;
+    background: rgba(239,68,68,0.13);
+    border-color: rgba(239,68,68,0.2);
+    opacity: 1;
 }
 
-.chat-history-actions .rename-chat-btn {
-    color: #60a5fa;
+/* SHOW ACTIONS */
+
+.chat-history-item:hover .chat-history-actions button,
+.chat-history-item.active .chat-history-actions button {
+    opacity: 1;
 }
 
-.chat-history-actions .delete-chat-btn {
-    color: #ef4444;
-    font-size: 21px;
+/* EMPTY HISTORY */
+
+.empty-history {
+    padding: 12px;
+    color: #718096;
+    font-size: 12px;
+    line-height: 1.6;
 }
 
-.chat-history-actions .delete-chat-btn:hover {
-    color: #dc2626;
-    transform: scale(1.15);
+/* MOBILE */
+
+@media (max-width: 768px) {
+
+    .chat-history-item {
+        padding: 10px;
+    }
+
+    .chat-history-actions button {
+        width: 32px;
+        height: 32px;
+    }
+
+    .chat-history-actions button svg {
+        width: 17px;
+        height: 17px;
+    }
+
+    .chat-history-actions button {
+        opacity: 1;
+    }
 }
 /* =========================
    G7MASS AI VOICE BUTTONS
@@ -796,4 +826,152 @@ button {
     50% {
         height: 23px;
     }
+}
+/* =====================================
+   G7MASS AI - CHAT HISTORY FINAL FIX
+===================================== */
+
+.chat-history {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+#chatHistoryList {
+    width: 100%;
+    flex: 1;
+    min-height: 0;
+    max-height: none;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
+}
+
+#chatHistoryList .chat-history-item {
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 46px;
+    padding: 8px 9px 8px 12px !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 6px !important;
+
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: transparent;
+
+    transition: background 0.2s ease;
+}
+
+#chatHistoryList .chat-history-item:hover {
+    background: rgba(96,165,250,0.09);
+}
+
+#chatHistoryList .chat-history-item.active {
+    background: rgba(59,130,246,0.14);
+    border-color: rgba(96,165,250,0.18);
+}
+
+#chatHistoryList .chat-history-title {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+
+    display: block;
+    overflow: hidden;
+    white-space: nowrap !important;
+    text-overflow: ellipsis;
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+#chatHistoryList .chat-history-actions {
+    flex: 0 0 auto !important;
+
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 4px !important;
+}
+
+#chatHistoryList .chat-history-actions button {
+    appearance: none !important;
+    -webkit-appearance: none !important;
+
+    flex: 0 0 30px !important;
+    width: 30px !important;
+    min-width: 30px !important;
+    height: 30px !important;
+
+    padding: 0 !important;
+    margin: 0 !important;
+
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 8px !important;
+
+    font-size: 0 !important;
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+#chatHistoryList .chat-history-actions button svg {
+    display: block !important;
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
+}
+
+#chatHistoryList .rename-chat-btn {
+    color: #60a5fa !important;
+}
+
+#chatHistoryList .rename-chat-btn:hover {
+    background: rgba(59,130,246,0.16) !important;
+    border-color: rgba(96,165,250,0.2) !important;
+    opacity: 1;
+}
+
+#chatHistoryList .delete-chat-btn {
+    color: #f87171 !important;
+}
+
+#chatHistoryList .delete-chat-btn:hover {
+    background: rgba(239,68,68,0.14) !important;
+    border-color: rgba(239,68,68,0.2) !important;
+    opacity: 1;
+}
+
+#chatHistoryList .chat-history-item:hover button {
+    opacity: 1;
+}
+
+/* PREMIUM SCROLLBAR */
+
+#chatHistoryList::-webkit-scrollbar {
+    width: 4px;
+}
+
+#chatHistoryList::-webkit-scrollbar-thumb {
+    background: rgba(148,163,184,0.3);
+    border-radius: 10px;
+}
+/* SIDEBAR FOOTER FIX */
+
+.sidebar-bottom {
+    margin-top: auto;
+    flex-shrink: 0;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
 }

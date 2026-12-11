@@ -71,9 +71,15 @@
             ✦ AI Assistant
         </button>
 
-        <button class="sidebar-link">
-            ◷ Recent Conversations
-        </button>
+       <button class="sidebar-link">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 12a9 9 0 1 0 3-6.7L3 8"/>
+        <path d="M3 3v5h5"/>
+        <path d="M12 7v5l3 2"/>
+    </svg>
+    <span>Recent Conversations</span>
+</button>
     </div>
 
     <div class="chat-history">
@@ -165,15 +171,14 @@
 
         <!-- MESSAGES WILL APPEAR HERE -->
         <div class="chat-messages" id="chatMessages"></div>
-<!-- AI GENERATED IMAGES -->
-<div id="generatedImages"></div>
+
     </section>
 
 
     <!-- MESSAGE INPUT AREA -->
     <footer class="ai-input-area">
 
-        <form class="ai-input-box" id="chatForm">
+      <form class="ai-input-box" id="chatForm">
 
     <textarea
         id="userInput"
@@ -182,42 +187,11 @@
         aria-label="Enter your message"
     ></textarea>
 
-    <!-- VOICE INPUT -->
-    <button
-        type="button"
-        id="voiceInputBtn"
-        aria-label="Start voice input"
-        title="Speak your message"
-    >
-        🎤
-    </button>
-
-    <!-- STOP AI VOICE -->
-    <button
-        type="button"
-        id="stopVoiceBtn"
-        aria-label="Stop AI voice"
-        title="Stop speaking"
-    >
-        ⏹
-    </button>
-<button type="button" id="pauseVoiceBtn" title="Pause speaking">⏸</button>
-<!-- AI IMAGE GENERATION -->
-<button
-    type="button"
-    id="generateImageBtn"
-    aria-label="Generate image"
-    title="Generate AI Image"
->
-    🖼️
-</button>
-    <!-- SEND MESSAGE -->
     <button type="submit" id="sendBtn" aria-label="Send message">
         ↑
     </button>
 
 </form>
-
         <p class="input-disclaimer">
             G7MASS AI can make mistakes. Verify important information.
         </p>

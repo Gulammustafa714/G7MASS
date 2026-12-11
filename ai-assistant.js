@@ -5,14 +5,26 @@
 
 const chatForm = document.getElementById("chatForm");
 const userInput = document.getElementById("userInput");
+// AUTO RESIZE CHAT INPUT
+function autoResizeInput() {
+    userInput.style.height = "auto";
+
+    const maxHeight = 180;
+    const newHeight = Math.min(userInput.scrollHeight, maxHeight);
+
+    userInput.style.height = newHeight + "px";
+    userInput.style.overflowY =
+        userInput.scrollHeight > maxHeight ? "auto" : "hidden";
+}
+
+userInput.addEventListener("input", autoResizeInput);
 const chatMessages = document.getElementById("chatMessages");
 const welcomeScreen = document.getElementById("welcomeScreen");
 
 const newChatBtn = document.getElementById("newChatBtn");
 const clearChatBtn = document.getElementById("clearChatBtn");
 const sendBtn = document.getElementById("sendBtn");
-const generateImageBtn = document.getElementById("generateImageBtn");
-const generatedImages = document.getElementById("generatedImages");
+
 // BACKEND API URL
 
 const AI_API_URL = "https://g7mass-backend.onrender.com/api/ai/chat";
@@ -56,7 +68,7 @@ function saveChats() {
     localStorage.setItem("g7massChats", JSON.stringify(savedChats));
     renderChatHistory();
 }
-// DISPLAY SAVED CHAT HISTORY
+// DISPLAY PREMIUM CHAT HISTORY
 
 function renderChatHistory() {
 
@@ -67,142 +79,151 @@ function renderChatHistory() {
     chatHistoryList.innerHTML = "";
 
     if (savedChats.length === 0) {
-        chatHistoryList.innerHTML = "<p>No previous chats</p>";
+        chatHistoryList.innerHTML =
+            '<p class="empty-history">No previous chats</p>';
         return;
     }
 
     savedChats.forEach((chat) => {
 
         const chatItem = document.createElement("div");
-
         chatItem.className = "chat-history-item";
 
-   // CHAT TITLE
+        if (chat.id === currentChatId) {
+            chatItem.classList.add("active");
+        }
 
-const chatTitle = document.createElement("span");
+        // CHAT TITLE
+        const chatTitle = document.createElement("span");
 
-chatTitle.className = "chat-history-title";
+        chatTitle.className = "chat-history-title";
 
-chatTitle.textContent = (chat.title || "New Chat")
-    .replace(/\s+/g, " ")
-    .trim()
-    .substring(0, 35);
+        chatTitle.textContent = (chat.title || "New Chat")
+            .replace(/\s+/g, " ")
+            .trim()
+            .substring(0, 35);
 
-chatItem.appendChild(chatTitle);
+        chatTitle.title = chat.title || "New Chat";
 
-// ACTION BUTTONS CONTAINER
+        // ACTION BUTTONS
+        const chatActions = document.createElement("div");
+        chatActions.className = "chat-history-actions";
 
-const chatActions = document.createElement("div");
+        // EDIT BUTTON
+        const renameButton = document.createElement("button");
 
-chatActions.className = "chat-history-actions";
+        renameButton.type = "button";
+        renameButton.className = "rename-chat-btn";
+        renameButton.title = "Rename conversation";
+        renameButton.setAttribute("aria-label", "Rename conversation");
 
-// HIGHLIGHT CURRENT CHAT
+        renameButton.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/>
+            </svg>
+        `;
 
-if (chat.id === currentChatId) {
-    chatItem.classList.add("active");
-}
+        renameButton.addEventListener("click", (event) => {
 
-// RENAME CHAT BUTTON
+            event.stopPropagation();
 
-const renameButton = document.createElement("button");
+            const newTitle = prompt(
+                "Enter a new conversation name:",
+                chat.title
+            );
 
-renameButton.textContent = "✎";
-renameButton.className = "rename-chat-btn";
-renameButton.title = "Rename conversation";
+            if (!newTitle || !newTitle.trim()) return;
 
-renameButton.addEventListener("click", (event) => {
+            chat.title = newTitle.trim().substring(0, 50);
 
-    event.stopPropagation();
+            localStorage.setItem(
+                "g7massChats",
+                JSON.stringify(savedChats)
+            );
 
-    const newTitle = prompt(
-        "Enter a new conversation name:",
-        chat.title
-    );
+            renderChatHistory();
+        });
 
-    if (!newTitle || !newTitle.trim()) {
-        return;
-    }
+        // DELETE BUTTON
+        const deleteButton = document.createElement("button");
 
-    chat.title = newTitle.trim().substring(0, 50);
+        deleteButton.type = "button";
+        deleteButton.className = "delete-chat-btn";
+        deleteButton.title = "Delete conversation";
+        deleteButton.setAttribute("aria-label", "Delete conversation");
 
-    localStorage.setItem(
-        "g7massChats",
-        JSON.stringify(savedChats)
-    );
+        deleteButton.innerHTML = `
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round">
+                <path d="M18 6 6 18"/>
+                <path d="m6 6 12 12"/>
+            </svg>
+        `;
 
-    renderChatHistory();
+        deleteButton.addEventListener("click", (event) => {
 
-});
+            event.stopPropagation();
 
-chatActions.appendChild(renameButton);
+            if (!confirm("Are you sure you want to delete this conversation?")) {
+                return;
+            }
 
+            savedChats = savedChats.filter(
+                item => item.id !== chat.id
+            );
 
-// DELETE CHAT BUTTON
+            localStorage.setItem(
+                "g7massChats",
+                JSON.stringify(savedChats)
+            );
 
-const deleteButton = document.createElement("button");
+            if (currentChatId === chat.id) {
 
-deleteButton.textContent = "×";
-deleteButton.className = "delete-chat-btn";
-deleteButton.title = "Delete conversation";
+                currentChatId = null;
+                conversationHistory = [];
 
-deleteButton.addEventListener("click", (event) => {
+                chatMessages.innerHTML = "";
+                welcomeScreen.style.display = "block";
+            }
 
-    event.stopPropagation();
+            renderChatHistory();
+        });
 
-    if (!confirm("Are you sure you want to delete this conversation?")) {
-        return;
-    }
+        // APPEND ELEMENTS
+        chatActions.appendChild(renameButton);
+        chatActions.appendChild(deleteButton);
 
-    savedChats = savedChats.filter(
-        item => item.id !== chat.id
-    );
+        chatItem.appendChild(chatTitle);
+        chatItem.appendChild(chatActions);
 
-    localStorage.setItem(
-        "g7massChats",
-        JSON.stringify(savedChats)
-    );
+        // OPEN CHAT
+        chatItem.addEventListener("click", () => {
 
-    if (currentChatId === chat.id) {
+            currentChatId = chat.id;
 
-        currentChatId = null;
-        conversationHistory = [];
+            renderChatHistory();
 
-        chatMessages.innerHTML = "";
-        welcomeScreen.style.display = "block";
+            conversationHistory = [...chat.messages];
 
-    }
+            chatMessages.innerHTML = "";
 
-    renderChatHistory();
+            welcomeScreen.style.display = "none";
 
-});
+            conversationHistory.forEach((item) => {
 
-chatActions.appendChild(deleteButton);
+                const sender = item.role === "user"
+                    ? "user-message"
+                    : "ai-message";
 
-chatItem.appendChild(chatActions);
-chatItem.addEventListener("click", () => {
+                displayMessage(item.text, sender);
+            });
+        });
 
-    currentChatId = chat.id;
-    renderChatHistory();
-
-    conversationHistory = [...chat.messages];
-
-    chatMessages.innerHTML = "";
-
-    welcomeScreen.style.display = "none";
-
-    conversationHistory.forEach((item) => {
-
-        const sender = item.role === "user"
-            ? "user-message"
-            : "ai-message";
-
-        displayMessage(item.text, sender);
-
-    });
-
-});
-
-chatHistoryList.appendChild(chatItem);
+        chatHistoryList.appendChild(chatItem);
 
     });
 }
@@ -389,105 +410,7 @@ saveChats();
     }
 
 }
-// ==============================
-// G7MASS AI IMAGE GENERATION
-// ==============================
 
-async function generateAIImage(prompt) {
-
-    try {
-
-        generateImageBtn.disabled = true;
-
-        generatedImages.innerHTML = "";
-
-        const loadingText = document.createElement("p");
-        loadingText.textContent = "G7MASS AI is creating your image...";
-        generatedImages.appendChild(loadingText);
-
-        const response = await fetch(IMAGE_API_URL, {
-
-            method: "POST",
-
-            headers: {
-                "Content-Type": "application/json"
-            },
-
-            body: JSON.stringify({
-                prompt: prompt
-            })
-
-        });
-
-        const data = await response.json();
-
-        if (!response.ok || data.status !== "success") {
-            throw new Error(data.message || "Image generation failed.");
-        }
-
-        generatedImages.innerHTML = "";
-
-        // Display Generated Image
-        const image = document.createElement("img");
-
-        image.src = `data:${data.image.mimeType};base64,${data.image.base64}`;
-        image.alt = prompt;
-        image.className = "generated-ai-image";
-
-        generatedImages.appendChild(image);
-
-        // Download Image Button
-        const downloadButton = document.createElement("a");
-
-        downloadButton.href = image.src;
-        downloadButton.download = "G7MASS-AI-Generated.png";
-        downloadButton.textContent = "Download Image";
-        downloadButton.className = "download-image-btn";
-
-        generatedImages.appendChild(downloadButton);
-
-    } catch (error) {
-
-        console.error("Image Generation Error:", error);
-
-        generatedImages.innerHTML = "";
-
-        const errorMessage = document.createElement("p");
-        errorMessage.textContent = error.message;
-
-        generatedImages.appendChild(errorMessage);
-
-    } finally {
-
-        generateImageBtn.disabled = false;
-
-    }
-
-}
-// GENERATE IMAGE BUTTON CLICK
-
-generateImageBtn.addEventListener("click", () => {
-
-    const prompt = userInput.value.trim();
-
-    if (!prompt) {
-        alert("Please describe the image you want to generate.");
-        userInput.focus();
-        return;
-    }
-
-    welcomeScreen.style.display = "none";
-
-    displayMessage(
-        "Generate an image: " + prompt,
-        "user-message"
-    );
-
-    userInput.value = "";
-
-    generateAIImage(prompt);
-
-});
 // CHAT FORM SUBMISSION
 
 chatForm.addEventListener("submit", function(event) {
@@ -503,6 +426,7 @@ chatForm.addEventListener("submit", function(event) {
     displayMessage(message, "user-message");
 
     userInput.value = "";
+    autoResizeInput();
 
     sendMessage(message);
 
@@ -546,85 +470,6 @@ document.querySelectorAll(".suggestion-card").forEach(card => {
 // LOAD SAVED CHATS WHEN PAGE OPENS
 
 renderChatHistory();
-// ===============================
-// G7MASS AI VOICE INPUT
-// ===============================
-
-const voiceInputBtn = document.getElementById("voiceInputBtn");
-
-const SpeechRecognition =
-    window.SpeechRecognition || window.webkitSpeechRecognition;
-
-let recognition;
-let isListening = false;
-
-if (SpeechRecognition) {
-
-    recognition = new SpeechRecognition();
-
-    recognition.continuous = false;
-    recognition.interimResults = true;
-    recognition.lang = "en-IN";
-
-    voiceInputBtn.addEventListener("click", () => {
-
-        if (isListening) {
-            recognition.stop();
-            return;
-        }
-
-        recognition.start();
-
-    });
-
-    recognition.onstart = () => {
-
-        isListening = true;
-
-        voiceInputBtn.classList.add("listening");
-        voiceInputBtn.textContent = "🔴";
-
-    };
-
-    recognition.onresult = (event) => {
-
-        let transcript = "";
-
-        for (let i = 0; i < event.results.length; i++) {
-            transcript += event.results[i][0].transcript;
-        }
-
-        userInput.value = transcript;
-
-    };
-
-    recognition.onend = () => {
-
-        isListening = false;
-
-        voiceInputBtn.classList.remove("listening");
-        voiceInputBtn.textContent = "🎤";
-
-    };
-
-    recognition.onerror = (event) => {
-
-        console.error("Voice input error:", event.error);
-
-    };
-
-} else {
-
-    voiceInputBtn.disabled = true;
-    voiceInputBtn.title = "Voice input is not supported in this browser.";
-
-}
-// ===============================
-// G7MASS AI VOICE OUTPUT
-// ===============================
-
-const stopVoiceBtn = document.getElementById("stopVoiceBtn");
-const pauseVoiceBtn = document.getElementById("pauseVoiceBtn");
 
 // ===============================
 // NATURAL FEMALE AI VOICE
@@ -725,21 +570,6 @@ function speakAIResponse(message, button) {
 
     window.speechSynthesis.speak(speech);
 }
-// STOP AI SPEAKING
-
-stopVoiceBtn.addEventListener("click", () => {
-
-    window.speechSynthesis.cancel();
-
-});
-// PAUSE AI SPEAKING
-pauseVoiceBtn.addEventListener("click", () => {
-
-    if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.pause();
-    }
-
-});
 
 // CHECK AVAILABLE BROWSER VOICES
 
