@@ -1,6 +1,6 @@
 const express = require("express");
 const router = express.Router();
-
+const { rateLimit } = require("express-rate-limit");
 const { GoogleGenAI } = require("@google/genai");
 
 // Connect to Gemini
@@ -10,7 +10,29 @@ const ai = new GoogleGenAI({
 
 // G7MASS AI Model
 const MODEL_NAME = "gemini-3.5-flash-lite";
+// AI Chat Rate Limit: 10 requests per 15 minutes
+const chatRateLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 10,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Too many AI requests. Please try again after 15 minutes."
+    }
+});
 
+// Image Generation Rate Limit: 3 requests per 15 minutes
+const imageRateLimit = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 3,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        success: false,
+        message: "Image generation limit reached. Please try again after 15 minutes."
+    }
+});
 
 // TEST AI ROUTE
 
@@ -26,7 +48,7 @@ router.get("/test", (req, res) => {
 
 // G7MASS AI CHAT API
 
-router.post("/chat", async (req, res) => {
+router.post("/chat", chatRateLimit, async (req, res) => {
 
     try {
 
@@ -152,7 +174,7 @@ for (const item of history) {
     }
 });
 // G7MASS AI IMAGE GENERATION API
-router.post("/generate-image", async (req, res) => {
+router.post("/generate-image", imageRateLimit, async (req, res) => {
     try {
         const { prompt } = req.body;
         // Validate prompt

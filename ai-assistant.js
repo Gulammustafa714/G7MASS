@@ -410,7 +410,64 @@ saveChats();
     }
 
 }
+// G7MASS AI IMAGE GENERATION
 
+async function generateImage(prompt) {
+
+    const loading = document.createElement("div");
+    loading.className = "chat-message ai-message";
+    loading.textContent = "🎨 G7MASS AI is generating your image...";
+
+    chatMessages.appendChild(loading);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    try {
+
+        const response = await fetch(IMAGE_API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ prompt })
+        });
+
+        const data = await response.json();
+
+        loading.remove();
+
+        if (!response.ok || data.status !== "success") {
+            throw new Error(data.message || "Image generation failed.");
+        }
+
+        const imageContainer = document.createElement("div");
+        imageContainer.className = "chat-message ai-message";
+
+        const image = document.createElement("img");
+
+        image.src = `data:${data.image.mimeType};base64,${data.image.base64}`;
+        image.alt = prompt;
+        image.style.maxWidth = "100%";
+        image.style.borderRadius = "12px";
+        image.style.marginTop = "10px";
+
+        imageContainer.appendChild(image);
+        chatMessages.appendChild(imageContainer);
+
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    } catch (error) {
+
+        loading.remove();
+
+        console.error("Image Generation Error:", error);
+
+        displayMessage(
+            error.message || "Unable to generate image.",
+            "ai-message"
+        );
+
+    }
+}
 // CHAT FORM SUBMISSION
 
 chatForm.addEventListener("submit", function(event) {
@@ -420,6 +477,27 @@ chatForm.addEventListener("submit", function(event) {
     const message = userInput.value.trim();
 
     if (!message) return;
+    // IMAGE GENERATION COMMAND
+if (message.toLowerCase().startsWith("/image ")) {
+
+    const prompt = message.substring(7).trim();
+
+    if (!prompt) {
+        displayMessage("Please enter an image description.", "ai-message");
+        return;
+    }
+
+    welcomeScreen.style.display = "none";
+
+    displayMessage("🎨 Generate image: " + prompt, "user-message");
+
+    userInput.value = "";
+    autoResizeInput();
+
+    generateImage(prompt);
+
+    return;
+}
 
     welcomeScreen.style.display = "none";
 
